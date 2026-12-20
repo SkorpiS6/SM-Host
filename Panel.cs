@@ -27,7 +27,7 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyTitle("SM Host")]
 [assembly: System.Reflection.AssemblyProduct("SM Host")]
 [assembly: System.Reflection.AssemblyDescription("SM Host - сервер Minecraft в один щелчок")]
-[assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 SkorpiS, MAKASIN, Kernaz. MIT License.")]
+[assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 SkorpiS, MAKASIN, Kernaz, Kot_Tvoego_Druga. MIT License.")]
 [assembly: System.Reflection.AssemblyVersion("1.3.0.0")]
 
 namespace McPanel

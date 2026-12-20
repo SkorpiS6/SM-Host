@@ -94,7 +94,7 @@ SM Host is free. If the panel helped you, you can chip in:
 
 [☕ Support on Donatello](https://donatello.to/SkorpiS)
 
-Thank you! SkorpiS, MAKASIN and Kernaz
+Thank you! SkorpiS, MAKASIN, Kernaz and Kot_Tvoego_Druga
 
 ## License
 
@@ -102,4 +102,4 @@ The code is open under the MIT license, see [LICENSE](LICENSE). You can use, cha
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
-Authors: SkorpiS, MAKASIN and Kernaz
+Authors: SkorpiS, MAKASIN, Kernaz and Kot_Tvoego_Druga

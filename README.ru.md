@@ -96,7 +96,7 @@ SM Host бесплатный. Если панель пригодилась, мо
 
 [☕ Поддержать на Donatello](https://donatello.to/SkorpiS)
 
-Спасибо! SkorpiS, MAKASIN и Kernaz
+Спасибо! SkorpiS, MAKASIN, Kernaz и Kot_Tvoego_Druga
 
 ## Лицензия
 
@@ -104,4 +104,4 @@ SM Host бесплатный. Если панель пригодилась, мо
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
-Авторы: SkorpiS, MAKASIN и Kernaz
+Авторы: SkorpiS, MAKASIN, Kernaz и Kot_Tvoego_Druga

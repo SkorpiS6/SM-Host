@@ -65,4 +65,4 @@ Get-FileHash ".\SM Host.exe" -Algorithm SHA256
 
 ---
 
-Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. MIT License · SkorpiS, MAKASIN, Kernaz
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. MIT License · SkorpiS, MAKASIN, Kernaz, Kot_Tvoego_Druga

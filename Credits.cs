@@ -10,7 +10,7 @@ namespace McPanel
 {
     partial class MainForm
     {
-        static readonly string[] Authors = { "SkorpiS", "MAKASIN", "Kernaz" };
+        static readonly string[] Authors = { "SkorpiS", "MAKASIN", "Kernaz", "Kot_Tvoego_Druga" };
 
         CardListView creditsList;
         Rectangle creditsThanksRect, creditsAboutRect;
