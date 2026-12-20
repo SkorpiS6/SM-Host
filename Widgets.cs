@@ -192,15 +192,42 @@ namespace McPanel
         }
     }
 
-    // Pixel player head generated from the nick: the same nick always gives the same face.
+    // Pixel player head: the authors' real faces (heads\<nick>.png, embedded as head-<nick>.png),
+    // otherwise generated from the nick, so the same nick always gives the same face.
     static class Heads
     {
         static readonly Color[] Skins = { Color.FromArgb(198, 150, 110), Color.FromArgb(232, 190, 150), Color.FromArgb(150, 104, 72), Color.FromArgb(96, 64, 42) };
         static readonly Color[] Hair = { Color.FromArgb(60, 40, 22), Color.FromArgb(30, 28, 30), Color.FromArgb(206, 166, 70), Color.FromArgb(126, 62, 30), Color.FromArgb(220, 220, 224) };
         static readonly Color[] Eyes = { Color.FromArgb(70, 110, 210), Color.FromArgb(60, 150, 70), Color.FromArgb(100, 64, 36), Color.FromArgb(120, 70, 200) };
+        static readonly Dictionary<string, Bitmap> embedded = new Dictionary<string, Bitmap>();
+
+        // The embedded 8×8 face for this nick, or null.
+        public static Bitmap Embedded(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            Bitmap b;
+            if (embedded.TryGetValue(name, out b)) return b;
+            try
+            {
+                using (System.IO.Stream s = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("head-" + name + ".png"))
+                    if (s != null) b = new Bitmap(s);
+            }
+            catch { b = null; }
+            embedded[name] = b;
+            return b;
+        }
 
         public static void Draw(Graphics g, RectangleF r, string name)
         {
+            Bitmap face = Embedded(name);
+            if (face != null)
+            {
+                InterpolationMode im = g.InterpolationMode; PixelOffsetMode pm = g.PixelOffsetMode;
+                g.InterpolationMode = InterpolationMode.NearestNeighbor; g.PixelOffsetMode = PixelOffsetMode.Half;
+                g.DrawImage(face, r);
+                g.InterpolationMode = im; g.PixelOffsetMode = pm;
+                return;
+            }
             int h = 17;
             foreach (char c in name ?? "") h = unchecked(h * 31 + c);
             Random rnd = new Random(h);

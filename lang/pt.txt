@@ -538,4 +538,4 @@ Flat	Plano
 Large biomes	Grandes biomas
 Amplified	Amplificado
 Single biome	Bioma único
-[12:09:30] [Server thread/INFO]: <Steve> hi everyone!	[12:09:30] [Server thread/INFO]: <Steve> oi, pessoal!
+[12:09:30] [Server thread/INFO]: <SkorpiS> hi everyone!	[12:09:30] [Server thread/INFO]: <SkorpiS> oi, pessoal!

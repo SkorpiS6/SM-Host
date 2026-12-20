@@ -66,22 +66,8 @@ namespace McPanel
             creditsAboutRect = new Rectangle(rx, top, rightW, bottom - top);
         }
 
-        static readonly Dictionary<string, Bitmap> faces = new Dictionary<string, Bitmap>();
-
         // Author's face from their skin (8×8, including the hat layer), embedded at build time from heads\<nick>.png; null if there is no file.
-        static Bitmap AuthorFace(string name)
-        {
-            Bitmap b;
-            if (faces.TryGetValue(name, out b)) return b;
-            try
-            {
-                using (System.IO.Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("head-" + name + ".png"))
-                    if (s != null) b = new Bitmap(s);
-            }
-            catch { b = null; }
-            faces[name] = b;
-            return b;
-        }
+        static Bitmap AuthorFace(string name) { return Heads.Embedded(name); }
 
         static string VersionText
         {

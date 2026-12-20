@@ -1181,10 +1181,11 @@ namespace McPanel
                 "[12:04:05] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!",
                 "[12:04:07] [Server thread/INFO]: Preparing level \"world\"",
                 "[12:04:11] [Server thread/INFO]: Done (6.912s)! For help, type \"help\"",
-                "[12:06:42] [Server thread/INFO]: Steve joined the game",
-                "[12:07:15] [Server thread/INFO]: Alex joined the game",
-                L.T("[12:09:30] [Server thread/INFO]: <Steve> всем привет!", "[12:09:30] [Server thread/INFO]: <Steve> hi everyone!"),
-                "[12:11:02] [Server thread/INFO]: Notch joined the game" };
+                "[12:06:42] [Server thread/INFO]: SkorpiS joined the game",
+                "[12:07:15] [Server thread/INFO]: MAKASIN joined the game",
+                L.T("[12:09:30] [Server thread/INFO]: <SkorpiS> всем привет!", "[12:09:30] [Server thread/INFO]: <SkorpiS> hi everyone!"),
+                "[12:10:48] [Server thread/INFO]: Kernaz joined the game",
+                "[12:11:02] [Server thread/INFO]: Kot_Tvoego_Druga joined the game" };
             foreach (string d in demo) console.AppendLine(d, d.Contains("/WARN]") ? ConsoleWarn : ConsoleText);
             Log("> say Hello", ConsoleEcho);
             ClearPlayers();
@@ -1202,7 +1203,7 @@ namespace McPanel
                 if (k == 0)
                 {
                     tpsChart.SetData(r.Tps);
-                    foreach (string n in new string[] { "Steve", "Alex", "Notch", "Dream", "Herobrine" }) AddPlayer(r, n);
+                    foreach (string n in new string[] { "SkorpiS", "MAKASIN", "Kernaz", "Kot_Tvoego_Druga" }) AddPlayer(r, n);
                     ShowTps(r, 19.98);
                 }
                 else foreach (string n in new string[] { "Kate", "Max" }) r.Players.Add(n);
