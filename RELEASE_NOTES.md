@@ -1,12 +1,17 @@
-# Release v1.3.0
+# Release v1.3.1
 
-**Tag:** `v1.3.0`
-**Title:** SM Host 1.3.0 — first public release
+**Tag:** `v1.3.1`
+**Title:** SM Host 1.3.1
 **Asset:** `SM Host.zip` (`SM Host.exe` + `GUIDE.txt` + `ИНСТРУКЦИЯ.txt`)
 
-Everything below, from "English" to the end, goes into the release description on GitHub.
+Everything below, from "What's new" to the end, goes into the release description on GitHub.
 
 ---
+
+## What's new in 1.3.1 / Что нового
+
+- New author in Credits, LICENSE and the guides: **Kot_Tvoego_Druga**. / Новый автор в Credits, LICENSE и инструкциях: **Kot_Tvoego_Druga**.
+- The exe's file description is now in English. / Описание файла exe теперь на английском.
 
 ## English
 
@@ -54,8 +59,8 @@ SM Host — панель для своего сервера Minecraft на Windo
 
 | File | SHA-256 |
 |---|---|
-| `SM Host.zip` | `CA05F50107036E2360579275E1B01C31D59B2FE9962B0CA0C69D23C6DB4A6A14` |
-| `SM Host.exe` | `1670390CC135A6587EEA5A7223CA182BB20107A150EFBB0DEE95046391BC7930` |
+| `SM Host.zip` | `98DFAEF16A6FB3F05478C173B43685DD7BCBE8609F2A757C07F46E4B5E006DE7` |
+| `SM Host.exe` | `44C2ED4A380D6B7BA4438D20A6A7615BFFA0D0BC58BA5A343F9D1365AB954B31` |
 
 Verify / Проверка (PowerShell, in the folder with the file):
 
