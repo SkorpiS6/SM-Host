@@ -1,0 +1,144 @@
+SM HOST - A MINECRAFT SERVER IN ONE CLICK
+=========================================
+
+You need: Windows 10 or 11 (64-bit), internet, 1 GB of free space or more per server.
+Nothing has to be installed.
+
+THE WINDOW
+  On the left is the section menu: Home, My servers, Plugins, Mods, Backups, Settings, Credits.
+  At the top - how many servers are running. Theme and language are chosen in "Settings".
+
+HOW TO CREATE A SERVER
+  1. Unpack the archive to any folder and run "SM Host.exe".
+     If Windows says "Windows protected your PC": More info -> Run anyway.
+  2. "My servers" -> "Create server" (or the button on "Home") and choose:
+       Loader   - Vanilla, Paper, Fabric, Forge, NeoForge or OptiFine
+       Version  - from 1.7.10 to the newest (the list depends on the loader)
+     The name and folder are filled in for you, you can change them.
+  3. Tick "I accept the Minecraft license agreement (EULA)" and click "Create".
+     The program downloads the right Java, the server and mods. Forge and NeoForge take a few minutes.
+  4. Click "Start". The server is ready when the status turns "Running" (a bell rings).
+     If Windows asks whether Java may use the network - allow it.
+
+WHICH LOADER TO PICK
+  Vanilla   - a plain server without mods or plugins.
+  Paper     - a fast server with plugins (EssentialsX, LuckPerms, WorldEdit and so on).
+              Players don't need to install anything.
+  Fabric    - for Fabric mods. Without mods the game stays vanilla, players don't need anything.
+  Forge     - for Forge mods. Players need the same Forge version and the same mods.
+  NeoForge  - the successor of Forge for new versions (1.20.1 and newer).
+  OptiFine  - OptiFine only works in the game client, it can't go on a server. A Vanilla server
+              is created, and players install OptiFine themselves from its official page.
+
+HOME
+  Overview of the selected server: status, Start / Stop / Restart buttons,
+  TPS, memory, CPU load, players, connection addresses and the last console lines.
+
+MY SERVERS
+  Cards of all servers: a click selects a server, the pencil renames it,
+  the "three dots" menu opens the folder, renames or deletes it.
+  You can run several servers at once: select another one and click "Start" - the first one
+  keeps running in the background. Each has its own console, players and TPS; the card shows who is online.
+  If two servers use the same port, the program offers to move the second one to a free port.
+  Watch your memory: every server gets its own (set it in "Settings").
+  On the right - details: TPS, memory, players, a TPS chart for the last ~10 minutes,
+  buttons to start/restart, stop, open settings and delete the server.
+  A deleted server goes to the Windows Recycle Bin - you can restore it from there.
+  Tabs at the bottom:
+    Console - the server log and the command box;
+    Players - who is online (right click: op/deop, kick, ban, private message);
+    Files   - quick buttons for the server, mods/plugins, config, logs and world folders, server.properties;
+    Backups - world copies of this server.
+
+STATUS AND TPS
+  The program checks TPS by itself every 10 seconds (Paper, Forge, NeoForge, and Vanilla and Fabric
+  from 1.20.3). 20 is normal, below 12 the server lags.
+
+CONSOLE AND COMMANDS
+  Type commands in the box at the bottom, like in the game (with or without "/").
+  TAB completes a command or the name of an online player, pressing TAB again cycles through options.
+  Up/Down arrows - history of entered commands.
+  Selecting in the console: drag with the mouse (part of a line works too), double click - a word,
+  triple click - the whole line, Shift+click - extend the selection. Ctrl+C copies, Ctrl+A selects all.
+  Right click - "Copy selection" / "Copy all".
+
+PLUGINS (Paper servers only)
+  The Modrinth plugin catalog for your server's version: search, categories (Popular, Economy,
+  Utility, "More"), pages. On the right - details of the selected plugin, "Install" and "Details"
+  (the plugin's web page). "Installed" - what is already there, with removal.
+  Restart the server after installing or removing plugins.
+
+MODS (Fabric, Forge and NeoForge)
+  Same as plugins: Modrinth mod search, categories, install, list of installed mods.
+  "Import CurseForge pack": pick the pack's zip (or a share link if you have a
+  CurseForge API key). The program downloads the mods and puts the pack's files into the server
+  folders (config, resourcepacks, shaders into shaderpacks and so on).
+
+BACKUPS
+  "Create backup" saves the world into the server's backups folder - also on a running server:
+  while copying, the program turns off autosave and flushes the world to disk, players are not kicked.
+  On Paper the Nether and the End go into the copy too (the world_nether and world_the_end folders).
+  "Restore" (the server must be stopped) brings the world back from a copy; before that the current
+  world is saved as a separate copy. "Delete" sends a copy to the Recycle Bin.
+  "Auto backups" opens the schedule (see below).
+
+SCHEDULE AND AUTOMATION
+  "Settings" -> "Schedule and automation" (or "Auto backups" on the Backups page). For each server:
+    Start together with the program - the server starts by itself when SM Host opens;
+    Restart after a crash         - after 5 seconds; if it crashed 3 times in 10 minutes, it waits for you;
+    Auto backup of the world      - every N hours (counted from the last auto copy, restarts don't
+                                    reset it), the last M copies are kept (auto-*.zip),
+                                    manual copies are never deleted;
+    Restart every day at HH:MM    - players are warned in chat 5 minutes, 1 minute and 10 seconds before;
+    Timed command                 - for example  say Join our Discord!  every N minutes.
+  All of this works while the program is open.
+
+SETTINGS
+  Server: memory, login password, description (MOTD), max players, difficulty, game mode,
+  port, PvP, whitelist. "Save" - changes apply after the server restarts.
+  "Advanced settings" - every server.properties option in a separate window, by section
+  (General, World, Players and access, Network, Other): checkboxes, sliders, lists and fields.
+  Only the changed lines are written to the file, everything else stays as it was.
+  There is also an "Open in Notepad" button to edit the file by hand.
+  World, files, schedule: "Schedule and automation", "Recreate world" (the old world together with
+  the Nether and the End goes to the Recycle Bin, the server makes a new one on the next start), server folder.
+  Program: theme and language.
+
+CREDITS
+  The program's authors (SkorpiS, MAKASIN, Kernaz), its version and the projects it is built on,
+  with buttons to their websites.
+
+CRACKED ACCOUNTS AND PASSWORDS
+  "Allow cracked accounts" - players can join without a Minecraft license.
+  "Login password" - protects player names: on the first join a player types  /register pass pass,
+  after that  /login pass.  The password works on Fabric (1.17 and newer) and on Forge/NeoForge
+  (1.20 and newer). On Paper, install a login plugin from the "Plugins" page.
+  Vanilla can't have a password: without one, anyone can join under someone else's name.
+
+HOW TO JOIN
+  From the same computer: address localhost, the same game version as the server.
+  From your home network and over Radmin VPN - the addresses are in the "Connection" block on "Home".
+
+HOW TO LET FRIENDS IN OVER THE INTERNET (playit.gg)
+  1. "Home" -> "Playit.gg" -> download and install Playit.
+  2. Sign up at playit.gg and confirm the program in your account.
+  3. On the website: Tunnels -> Add tunnel -> Minecraft Java,
+     local address 127.0.0.1, port 25565 (or your server's port if it is different;
+     each server running at the same time needs its own tunnel).
+  4. Copy the tunnel address, paste it into "Address for friends",
+     click "Copy" and send it to your friends.
+
+LANGUAGE AND LOOKS
+  "Settings" -> "Language" switches the language (English, Russian, Ukrainian, Spanish,
+  Brazilian Portuguese): the program restarts, and if a server is running, the language changes on the next start.
+  Themes: Purple night, Nether, Overworld, Deep Dark. They switch at once and are remembered.
+  The logo changes with the theme - in the window, on the taskbar and on the program's shortcuts on the desktop
+  and in the Start menu (the icon of the exe file itself stays purple).
+  Animations (the splash on start, smooth window maximize, button highlights) follow the Windows
+  "Show animations" setting: if it is off, everything switches at once.
+
+USEFUL
+  Admin rights: register your name with a password, then type  op YourName  in the command box
+  (or right click your name in the player list).
+  Stopping: use the "Stop" button (don't close the program from Task Manager).
+  When you close the program, all running servers are stopped properly (the program asks first).

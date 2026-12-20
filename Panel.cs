@@ -1183,7 +1183,7 @@ namespace McPanel
                 "[12:04:11] [Server thread/INFO]: Done (6.912s)! For help, type \"help\"",
                 "[12:06:42] [Server thread/INFO]: Steve joined the game",
                 "[12:07:15] [Server thread/INFO]: Alex joined the game",
-                "[12:09:30] [Server thread/INFO]: <Steve> всем привет!",
+                L.T("[12:09:30] [Server thread/INFO]: <Steve> всем привет!", "[12:09:30] [Server thread/INFO]: <Steve> hi everyone!"),
                 "[12:11:02] [Server thread/INFO]: Notch joined the game" };
             foreach (string d in demo) console.AppendLine(d, d.Contains("/WARN]") ? ConsoleWarn : ConsoleText);
             Log("> say Hello", ConsoleEcho);

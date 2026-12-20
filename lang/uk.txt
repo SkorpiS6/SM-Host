@@ -538,3 +538,4 @@ Flat	Плаский
 Large biomes	Великі біоми
 Amplified	Розширений
 Single biome	Один біом
+[12:09:30] [Server thread/INFO]: <Steve> hi everyone!	[12:09:30] [Server thread/INFO]: <Steve> всім привіт!

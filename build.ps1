@@ -26,7 +26,7 @@ $themeLogos = foreach ($n in $themeLogoNames) { "/resource:$(Join-Path $PSScript
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 "OK: $out"
 
-# Release archive: the exe + the player guide
+# Release archive: the exe + the player guide (Russian and English)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = Join-Path $dist 'SM Host.zip'
 $guide = Join-Path $PSScriptRoot 'docs\ИНСТРУКЦИЯ.txt'
@@ -35,6 +35,8 @@ $z = [IO.Compression.ZipFile]::Open($zip, 'Create')
 try {
   [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $out, $name) | Out-Null
   if (Test-Path -LiteralPath $guide) { [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $guide, 'ИНСТРУКЦИЯ.txt') | Out-Null }
+  $guideEn = Join-Path $PSScriptRoot 'docs\GUIDE.txt'
+  if (Test-Path -LiteralPath $guideEn) { [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $guideEn, 'GUIDE.txt') | Out-Null }
 } finally { $z.Dispose() }
 "OK: $zip"
 

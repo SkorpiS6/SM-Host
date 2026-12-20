@@ -1,103 +1,105 @@
 # SM Host
 
-Панель для своего сервера Minecraft на Windows: создание, запуск, моды, бэкапы и доступ для друзей в пару кликов.
+**English** · [Русский](README.ru.md)
 
-[⬇ Скачать последнюю версию](../../releases/latest)
+A Windows panel for your own Minecraft server: create, run, mods, backups and access for friends in a couple of clicks.
 
-![Главное окно: запущенный сервер с TPS, памятью и консолью](docs/screenshot-main.png)
+[⬇ Download the latest version](../../releases/latest)
 
-## Скриншоты
+![Main window: a running server with TPS, memory and console](docs/screenshot-main.png)
 
-| Мои серверы: два сервера работают одновременно | Настройки сервера и программы |
+## Screenshots
+
+| My servers: two servers running at once | Server and program settings |
 |---|---|
-| ![Мои серверы: два запущенных сервера, график TPS и консоль](docs/screenshot-forge.png) | ![Настройки](docs/screenshot-settings.png) |
+| ![My servers: two running servers, TPS chart and console](docs/screenshot-forge.png) | ![Settings](docs/screenshot-settings.png) |
 
-## Что умеет
+## Features
 
-- **Создание сервера в пару кликов.** Ядра Vanilla, Paper, Fabric, Forge и NeoForge, плюс OptiFine (Vanilla со ссылкой на официальную загрузку OptiFine для игроков). Версии подтягиваются с API Mojang, Fabric, Forge, NeoForge и PaperMC.
-- **Проверка скачанного.** Ядра сверяются по SHA-1 или SHA-256. EULA принимается при создании, на старые версии сама ставится защита от Log4Shell.
-- **Java ставить не нужно.** Панель сама скачивает нужную версию Eclipse Temurin (Adoptium). Рантайм общий для всех серверов, а если папку сервера перенесли на другой ПК, недостающая Java докачается при запуске.
-- **Несколько серверов одновременно.** У каждого своя консоль, игроки, TPS и расписание. Панель ловит конфликт портов и предлагает свободный, а если выделенная память близка к объёму ОЗУ, предупреждает.
-- **Мониторинг.** TPS, память, CPU, число игроков, график TPS и время работы. TPS опрашивается тихо, в консоль ответы не попадают.
-- **Игроки.** Список онлайн с пиксельными головами. Из меню можно выдать или забрать op, кикнуть, забанить или написать игроку.
-- **Консоль.** История команд стрелками и автодополнение по TAB (команды и ники).
-- **Плагины и моды с Modrinth.** Плагины для Paper, моды для Fabric, Forge и NeoForge: поиск, категории, карточка проекта, установка вместе с зависимостями, удаление в Корзину.
-- **Импорт сборок CurseForge** из zip или по share-ссылке (нужен свой API-ключ CurseForge).
-- **Бэкапы мира на ходу,** без кика игроков. В архив попадают Незер и Энд, восстановление делает страховочную копию текущего мира.
-- **Расписание.** Автозапуск вместе с панелью, перезапуск после падения (не больше 3 раз за 10 минут), автобэкапы с ротацией, ежедневный перезапуск с предупреждением в чат, команда по таймеру.
-- **server.properties без блокнота.** Основное правится на странице, всё остальное в окне «Расширенные настройки». Сохраняются только изменённые строки.
-- **Пароль для входа** через мод EasyAuth (Fabric) или LoginMod (Forge и NeoForge).
-- **Доступ для друзей.** Адреса для этого ПК, домашней сети и Radmin VPN, поле «Адрес для друзей» и кнопка Playit.gg.
-- **Оформление.** 4 темы (Фиолетовая ночь, Незер, Верхний мир, Тёмные глубины), интерфейс на пяти языках (русский, английский, украинский, испанский и бразильский португальский), анимации, которые учитывают настройку Windows «Показывать анимацию».
-- **Мелочи.** Быстрые кнопки на папки сервера, модов, config, logs и мира, пересоздание мира, переименование и удаление сервера в Корзину. Второй экземпляр панели не запустится, а просто скажет, что она уже открыта.
+- **Create a server in a couple of clicks.** Vanilla, Paper, Fabric, Forge and NeoForge, plus OptiFine (Vanilla with a link to the official OptiFine download for players). Versions come from the Mojang, Fabric, Forge, NeoForge and PaperMC APIs.
+- **Downloads are verified.** Server jars are checked by SHA-1 or SHA-256. The EULA is accepted when you create a server, and old versions get the Log4Shell fix automatically.
+- **No Java install needed.** The panel downloads the right Eclipse Temurin (Adoptium) version itself. The runtime is shared by all servers, and if a server folder was moved to another PC, the missing Java is downloaded on start.
+- **Several servers at once.** Each has its own console, players, TPS and schedule. The panel catches port clashes and offers a free port, and warns you if the memory you give a server is close to your total RAM.
+- **Monitoring.** TPS, memory, CPU, player count, TPS chart and uptime. TPS is polled quietly, the answers don't clutter the console.
+- **Players.** Online list with pixel heads. From the menu you can op or deop, kick, ban or message a player.
+- **Console.** Command history with the arrow keys and TAB completion (commands and player names).
+- **Plugins and mods from Modrinth.** Plugins for Paper, mods for Fabric, Forge and NeoForge: search, categories, project page, install with dependencies, removal to the Recycle Bin.
+- **CurseForge modpack import** from a zip or a share link (needs your own CurseForge API key).
+- **Live world backups** without kicking players. The Nether and the End are included, and restoring first makes a safety copy of the current world.
+- **Schedule.** Start together with the panel, restart after a crash (at most 3 times in 10 minutes), auto backups with rotation, daily restart with chat warnings, timed command.
+- **server.properties without Notepad.** The main options are on the Settings page, everything else is in the Advanced settings window. Only the changed lines are saved.
+- **Login password** via the EasyAuth mod (Fabric) or LoginMod (Forge and NeoForge).
+- **Access for friends.** Addresses for this PC, your home network and Radmin VPN, an "Address for friends" field and a Playit.gg button.
+- **Looks.** 4 themes (Purple night, Nether, Overworld, Deep Dark) with a matching logo, UI in five languages (English, Russian, Ukrainian, Spanish and Brazilian Portuguese), animations that follow the Windows "Show animations" setting.
+- **Small things.** Quick buttons for the server, mods, config, logs and world folders, world recreation, renaming and deleting a server to the Recycle Bin. A second copy of the panel won't start, it just tells you the panel is already open.
 
-## Системные требования
+## System requirements
 
-- **ОС:** 64-битная Windows 10 или 11. На 7 и 8.1 может заработать, но не проверялось, а без TLS 1.2 не будут работать загрузки.
-- **.NET Framework 4.5** или новее. В Windows 10 и 11 он уже есть.
-- **ОЗУ:** от 4 ГБ, лучше 8 ГБ и больше. Серверу выделяется минимум 2 ГБ, по умолчанию половина ОЗУ, но не больше 6 ГБ.
-- **Интернет** нужен для создания серверов и загрузки Java, модов и плагинов. Уже созданные серверы запускаются и без него.
-- **Java** не нужна, панель скачает её сама.
+- **OS:** 64-bit Windows 10 or 11. It may work on 7 and 8.1, but that isn't tested, and downloads won't work without TLS 1.2.
+- **.NET Framework 4.5** or newer. Windows 10 and 11 already have it.
+- **RAM:** 4 GB or more, 8 GB+ is better. A server gets at least 2 GB; by default half of your RAM, but no more than 6 GB.
+- **Internet** is needed to create servers and to download Java, mods and plugins. Servers you already have start without it.
+- **Java** isn't needed, the panel downloads it.
 
-## Установка
+## Installation
 
-Установщика нет, программа переносимая.
+There is no installer, the program is portable.
 
-1. Скачай архив с `SM Host.exe` из [Releases](../../releases/latest).
-2. Распакуй в любую папку и запусти `SM Host.exe`.
-3. Если Windows пишет «Система Windows защитила ваш компьютер»: нажми **Подробнее**, потом **Выполнить в любом случае**. Программа не подписана сертификатом, поэтому Windows её не знает.
+1. Download the archive with `SM Host.exe` from [Releases](../../releases/latest).
+2. Unpack it to any folder and run `SM Host.exe`.
+3. If Windows says "Windows protected your PC": click **More info**, then **Run anyway**. The program isn't code-signed, so Windows doesn't know it.
 
-Новые серверы по умолчанию создаются в папке `Servers` рядом с exe. Свои настройки панель хранит в `%AppData%\McServerPanel`.
+New servers are created in a `Servers` folder next to the exe by default. The panel keeps its own settings in `%AppData%\McServerPanel`.
 
-### Проверить, что файл не подменён
+The archive also has a detailed guide: `GUIDE.txt` (English) and `ИНСТРУКЦИЯ.txt` (Russian).
 
-В каждом релизе указана контрольная сумма SHA-256. Открой PowerShell в папке с файлом и выполни:
+### Check that the file wasn't tampered with
+
+Every release lists the SHA-256 checksum. Open PowerShell in the folder with the file and run:
 
 ```powershell
 Get-FileHash ".\SM Host.exe" -Algorithm SHA256
 ```
 
-Строка должна совпасть с той, что в релизе.
+The hash must match the one in the release.
 
-## Первый сервер
+## Your first server
 
-<!-- УТОЧНИТЬ: скриншоты шагов -->
-
-1. Создай сервер: выбери ядро (Vanilla, Paper, Fabric, Forge или NeoForge) и версию игры.
-2. Панель сама скачает ядро и Java и примет [EULA Minecraft](https://aka.ms/MinecraftEULA). Создавая сервер, ты соглашаешься с ней.
-3. Нажми «Запустить».
-4. Скопируй адрес из поля «Адрес для друзей» и отправь друзьям.
+1. Create a server: pick a loader (Vanilla, Paper, Fabric, Forge or NeoForge) and a game version.
+2. The panel downloads the server and Java and accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA). By creating a server you agree to it.
+3. Click "Start".
+4. Copy the address from the "Address for friends" field and send it to your friends.
 
 ## FAQ
 
-**Сервер не запускается.** Посмотри последние строки в консоли панели, там обычно написано, отчего он упал. Частые причины: занят порт (панель предложит свободный) или мало памяти.
+**The server doesn't start.** Look at the last lines in the panel's console, they usually say why it stopped. Common causes: the port is taken (the panel offers a free one) or not enough memory.
 
-**Друг не может зайти.** Для игры по локалке ничего настраивать не нужно. Через интернет есть три пути: открыть порт `25565` в брандмауэре Windows и пробросить его на роутере, играть через Radmin VPN или нажать кнопку Playit.gg.
+**A friend can't join.** On a local network nothing needs to be set up. Over the internet there are three ways: open port `25565` in Windows Firewall and forward it on your router, play over Radmin VPN, or click the Playit.gg button.
 
-**Антивирус ругается на .exe.** У самодельных программ без подписи бывают ложные срабатывания. Сверь SHA-256 с релизом.
+**My antivirus complains about the .exe.** Unsigned home-made programs sometimes get false positives. Compare the SHA-256 with the release.
 
-**Как обновить панель.** Скачай новую версию из Releases и замени `SM Host.exe`. Настройки лежат в `%AppData%\McServerPanel`, а серверы в своих папках, поэтому они остаются.
+**How do I update the panel?** Download the new version from Releases and replace `SM Host.exe`. Settings live in `%AppData%\McServerPanel` and servers in their own folders, so they stay.
 
-## Для разработчиков
+## For developers
 
-C# и WinForms под .NET Framework 4.x, без сторонних библиотек: JSON через `System.Web.Extensions`, zip через `System.IO.Compression`. Все контролы и отрисовка свои. Собирается системным `csc.exe` скриптом `build.ps1`, Visual Studio и SDK не нужны:
+C# and WinForms on .NET Framework 4.x, no third-party libraries: JSON via `System.Web.Extensions`, zip via `System.IO.Compression`. All controls and drawing are custom. It's built with the system `csc.exe` by `build.ps1`, no Visual Studio or SDK needed:
 
 ```powershell
 .\build.ps1
 ```
 
-## Поддержать автора
+## Support the authors
 
-SM Host бесплатный. Если панель пригодилась, можно закинуть на развитие:
+SM Host is free. If the panel helped you, you can chip in:
 
-[☕ Поддержать на Donatello](https://donatello.to/SkorpiS)
+[☕ Support on Donatello](https://donatello.to/SkorpiS)
 
-Спасибо! SkorpiS, MAKASIN и Kernaz
+Thank you! SkorpiS, MAKASIN and Kernaz
 
-## Лицензия
+## License
 
-Код открыт под лицензией MIT, текст в файле [LICENSE](LICENSE). Можно брать, менять и распространять, если сохраняешь строку с авторами.
+The code is open under the MIT license, see [LICENSE](LICENSE). You can use, change and share it as long as you keep the line with the authors.
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
-Авторы: SkorpiS, MAKASIN и Kernaz
+Authors: SkorpiS, MAKASIN and Kernaz
