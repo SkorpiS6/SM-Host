@@ -1,0 +1,40 @@
+# Build output: the exe and zip go to GitHub Releases, not into the repository
+dist/
+*.exe
+*.zip
+*.pdb
+*.part
+
+# Minecraft servers, in case they were created next to the program (worlds, logs, player names and UUIDs)
+Servers/
+SM Host Servers/
+runtimes/
+world*/
+backups/
+logs/
+crash-reports/
+libraries/
+mods/
+plugins/
+config/
+server.properties
+eula.txt
+ops.json
+whitelist.json
+banned-*.json
+usercache.json
+*.jar
+
+# Program settings and log (normally in %AppData%\McServerPanel, ignored here just in case)
+panel.ini
+servers.ini
+settings.ini
+panel.log
+
+# Local tool and OS files
+.claude/
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini

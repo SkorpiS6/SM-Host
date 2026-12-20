@@ -1,0 +1,540 @@
+# SM Host UI strings: Português (Brasil). English text<TAB>translation; English<TAB>Russian<TAB>translation where one English text has several meanings.
+# Leading/trailing spaces matter: strings are glued to names and numbers in the code. \n = line break.
+Fabric: a lightweight mod loader. Without mods the game stays vanilla, players don't need to install anything.	Fabric: um loader de mods leve. Sem mods o jogo continua vanilla, os jogadores não precisam instalar nada.
+Forge: the classic mod loader. Players need the same Forge version and the same mods.	Forge: o loader de mods clássico. Os jogadores precisam da mesma versão do Forge e dos mesmos mods.
+NeoForge: Forge's successor for new versions. Players need NeoForge and the same mods.	NeoForge: o sucessor do Forge para as versões novas. Os jogadores precisam do NeoForge e dos mesmos mods.
+Paper: a fast server with plugins (Bukkit/Spigot/Paper). Players don't need anything; plugins are on the Plugins page.	Paper: um servidor rápido com plugins (Bukkit/Spigot/Paper). Os jogadores não precisam de nada; os plugins ficam na página Plugins.
+OptiFine only works in the game, it can't be installed on a server. A regular Vanilla server will be created, 	O OptiFine só funciona no jogo, não dá para instalá-lo em um servidor. Será criado um servidor Vanilla comum 
+and the program will show a button with an OptiFine link for players.	e o programa mostrará um botão com um link do OptiFine para os jogadores.
+Vanilla: the original Mojang server without mods.	Vanilla: o servidor original da Mojang, sem mods.
+Mojang returned an empty version list.	A Mojang retornou uma lista de versões vazia.
+No password needed: the server only lets in licensed accounts, Mojang verifies them.	Senha não é necessária: o servidor só aceita contas originais, verificadas pela Mojang.
+On Paper, passwords come from an auth plugin on the Plugins page after the server is created.	No Paper, as senhas vêm de um plugin de autenticação da página Plugins depois que o servidor é criado.
+A password isn't possible here: Vanilla doesn't load mods. For passwords without mods on the players' side, choose Fabric.	Não dá para usar senha aqui: o Vanilla não carrega mods. Para ter senhas sem mods nos jogadores, escolha Fabric.
+No server-side password mod for 	Não há mod de senhas de servidor para 
+: player names won't be protected.	: os nomes dos jogadores não serão protegidos.
+Players type /register password password on first join and /login password after that.	Os jogadores digitam /register senha senha na primeira entrada e /login senha depois disso.
+Mojang Studios: the game and its server (Vanilla), the version list, Log4Shell protection.	Mojang Studios: o jogo e o seu servidor (Vanilla), a lista de versões, a proteção contra Log4Shell.
+The fast Paper server software for plugin servers.	O servidor Paper, rápido, para servidores com plugins.
+A lightweight mod loader.	Um loader de mods leve.
+The classic mod loader for mods and big modpacks.	O loader de mods clássico para mods e modpacks grandes.
+A modern mod loader, the successor of Forge.	Um loader de mods moderno, o sucessor do Forge.
+The mod and plugin catalog: search, icons and downloads right in the program.	O catálogo de mods e plugins: busca, ícones e downloads direto no programa.
+Modpacks you can import onto a server.	Modpacks que você pode importar para um servidor.
+Java (Temurin) that the program downloads for servers by itself.	Java (Temurin), que o programa baixa sozinho para os servidores.
+The tunnel your friends use to join the server over the internet.	O túnel que seus amigos usam para entrar no servidor pela internet.
+A virtual LAN for playing with friends.	Uma rede local virtual para jogar com os amigos.
+Mods that add a login password to the server.	Mods que adicionam uma senha de acesso ao servidor.
+Website	Site
+Thanks to the projects SM Host is built on	Obrigado aos projetos em que o SM Host se apoia
+Version 	Versão 
+version 	versão 
+A panel for your own Minecraft servers: creates, runs and looks after them. One exe, nothing to install.	Um painel para os seus próprios servidores de Minecraft: cria, executa e cuida deles. Um único exe, sem instalação.
+Authors	Autores
+SM Host is an unofficial program. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang AB.	O SM Host é um programa não oficial. NÃO É UM PRODUTO OFICIAL DO MINECRAFT. NÃO É APROVADO PELA MOJANG OU PELA MICROSOFT NEM ASSOCIADO A ELAS. Minecraft é uma marca registrada da Mojang AB.
+ is not in the Mojang version list.	 não está na lista de versões da Mojang.
+Step 1 of 4. Java 	Etapa 1 de 4. Java 
+Step 2 of 4. Loader 	Etapa 2 de 4. Loader 
+ for Minecraft 	 para Minecraft 
+Fabric doesn't support Minecraft 	O Fabric não suporta o Minecraft 
+there is no Forge for Minecraft {0}.	não há Forge para o Minecraft {0}.
+there is no NeoForge for Minecraft {0}.	não há NeoForge para o Minecraft {0}.
+Step 3 of 4. Mods...	Etapa 3 de 4. Mods...
+On Paper, passwords come from an auth plugin on the Plugins page.	No Paper, as senhas vêm de um plugin de autenticação da página Plugins.
+WARNING: no password mod for 	AVISO: não há mod de senhas para 
+. Player names are not protected.	. Os nomes dos jogadores não estão protegidos.
+Passwords are off: with cracked accounts allowed, anyone can join under someone else's name.	Senhas desativadas: com contas piratas permitidas, qualquer um pode entrar com o nome de outra pessoa.
+Step 4 of 4. Settings...	Etapa 4 de 4. Configurações...
+Mojang doesn't publish a server for this version.	a Mojang não publica um servidor para esta versão.
+the Minecraft server	o servidor do Minecraft
+the downloaded server is corrupted (checksum mismatch).	o servidor baixado está corrompido (a soma de verificação não confere).
+there are no Paper builds for Minecraft {0}.	não há builds do Paper para o Minecraft {0}.
+the downloaded Paper is corrupted (checksum mismatch).	o Paper baixado está corrompido (a soma de verificação não confere).
+log protection	proteção do log
+the Log4Shell protection file is corrupted.	o arquivo de proteção contra Log4Shell está corrompido.
+Running the loader installer. It downloads libraries, this can take a few minutes...	Executando o instalador do loader. Ele baixa bibliotecas, isso pode levar alguns minutos...
+loader, step 	loader, etapa 
+the loader installer didn't finish in 25 minutes.	o instalador do loader não terminou em 25 minutos.
+the loader installer failed (code 	o instalador do loader falhou (código 
+). Last message: 	). Última mensagem: 
+the installer finished, but the loader's launch file was not found.	o instalador terminou, mas o arquivo de inicialização do loader não foi encontrado.
+the downloaded mod 	o mod baixado 
+ is corrupted (checksum mismatch).	 está corrompido (a soma de verificação não confere).
+Could not find a dependency of mod 	Não foi encontrada uma dependência do mod 
+ for 	 para 
+: the mod may fail to load.	: o mod pode não carregar.
+Downloading Java 	Baixando o Java 
+ (about 50 MB)...	 (cerca de 50 MB)...
+Adoptium returned no build of Java 	O Adoptium não retornou nenhuma build do Java 
+the downloaded Java archive is corrupted (checksum mismatch).	o arquivo do Java baixado está corrompido (a soma de verificação não confere).
+unpacking Java	descompactando o Java
+java.exe not found after unpacking.	java.exe não encontrado após descompactar.
+no response from 	sem resposta de 
+Invalid CurseForge API key	Chave de API do CurseForge inválida
+The link is invalid or expired	O link é inválido ou expirou
+no response from api.curseforge.com (	sem resposta de api.curseforge.com (
+could not download 	não foi possível baixar 
+ from 	 de 
+manifest.json not found in the archive.	manifest.json não encontrado no arquivo.
+ — the API key is invalid or expired	 — a chave de API é inválida ou expirou
+ — authorization required	 — autorização necessária
+Switching to Modrinth...	Mudando para o Modrinth...
+mod 	Мод 	Mod 
+mod 	мод 	mod 
+file not found	arquivo não encontrado
+download disabled by the author; download it manually	o autor desativou o download; baixe manualmente
+download unavailable; download it manually	download indisponível; baixe manualmente
+no data; download it manually	sem dados; baixe manualmente
+no version for 	sem versão para 
+Importing by a CurseForge link requires an API key.\nGet one for free at console.curseforge.com	Importar por um link do CurseForge exige uma chave de API.\nConsiga uma grátis em console.curseforge.com
+Could not parse the link. Expected:\nhttps://www.curseforge.com/minecraft/share/CODE	Não foi possível entender o link. Esperado:\nhttps://www.curseforge.com/minecraft/share/CÓDIGO
+The link code is empty.	O código do link está vazio.
+Fetching project data...	Buscando dados do projeto...
+Project 	Projeto 
+Fetching pack files for 	Buscando os arquivos do modpack 
+No files found for pack “	Nenhum arquivo encontrado para o modpack “
+”	”
+Pack file “	O arquivo do modpack “
+” is unavailable (downloadUrl=null); download it manually	” está indisponível (downloadUrl=null); baixe manualmente
+Downloading 	Скачиваю 	Baixando 
+Downloading 	Загружаю 	Baixando 
+Reading the archive...	Lendo o arquivo...
+Installing mods (	Instalando mods (
+Installing mod 	Instalando o mod 
+downloadUrl=null; download it manually	downloadUrl=null; baixe manualmente
+no version for MC 	sem versão para MC 
+Home	Início
+My servers	Meus servidores
+Plugins	Plugins
+Mods	Mods
+Backups	Резервные копии	Backups
+Backups	Бэкапы	Backups
+Settings	Configurações
+Start	Iniciar
+Stop	Parar
+Restart	Reiniciar
+Memory	Memória
+Players	Jogadores
+Copy	Copiar
+Create server	Criar servidor
+Console	Console
+Files	Arquivos
+The chart appears once the server is running	O gráfico aparece quando o servidor estiver rodando
+Stop server	Parar servidor
+Delete server	Excluir servidor
+Server folder	Pasta do servidor
+Mods / plugins	Mods / plugins
+Mod configs	Configurações de mods (config)
+Logs	Logs
+World folder	Pasta do mundo
+Create backup	Criar backup
+Open folder	Abrir pasta
+Auto backups	Backups automáticos
+Schedule and automation	Agendamento e automação
+Login password	Senha de acesso
+Peaceful	Pacífico
+Easy	Fácil
+Normal	Нормальная	Normal
+Hard	Difícil
+Survival	Sobrevivência
+Creative	Творчество	Criativo
+Creative	Творческий	Criativo
+Adventure	Приключение	Aventura
+Adventure	Приключения	Aventura
+Spectator	Espectador
+PvP (players can hurt each other)	PvP (jogadores podem se atacar)
+Whitelist (allowed players only)	Lista branca (só jogadores permitidos)
+Save	Salvar
+Advanced settings	Configurações avançadas
+Recreate world	Recriar mundo
+Kick from the server (kick)	Expulsar do servidor (kick)
+Ban (ban)	Banir (ban)
+Message...	Mensagem...
+Take operator rights (deop)	Remover permissões de operador (deop)
+Give operator rights (op)	Dar permissões de operador (op)
+Server memory, GB	Memória do servidor, GB
+Description (MOTD)	Descrição (MOTD)
+Max players	Máximo de jogadores
+Difficulty	Dificuldade
+Game mode	Modo de jogo
+Port	Porta
+Theme	Tema
+Language	Idioma
+Servers: 	Servidores: 
+Overview of the selected server	Resumo do servidor selecionado
+Manage your Minecraft servers	Gerencie seus servidores de Minecraft
+Paper plugins from Modrinth for your server	Plugins do Paper no Modrinth para o seu servidor
+Mods from Modrinth for your server	Mods do Modrinth para o seu servidor
+World copies of the selected server	Cópias do mundo do servidor selecionado
+Server and program settings	Configurações do servidor e do programa
+Who made SM Host and what it is built on	Quem fez o SM Host e em que ele se apoia
+ slots	 vagas
+No servers yet	Ainda não há servidores
+Pick a version and a loader — the program downloads the rest	Escolha uma versão e um loader — o programa baixa o resto
+Recent events	Eventos recentes
+Connection	Conexão
+Address for friends (from playit.gg):	Endereço para amigos (do playit.gg):
+Players online	Jogadores online
+No servers yet. Click “Create server”: pick a version and a loader, the program downloads everything else.	Ainda não há servidores. Clique em “Criar servidor”: escolha uma versão e um loader, o programa baixa todo o resto.
+Server	Servidor
+World, files, schedule	Mundo, arquivos, agendamento
+Program	Programa
+Stopping...	Parando...
+Starting...	Iniciando...
+Rename...	Renomear...
+Delete server...	Excluir servidor...
+Rename server	Renomear servidor
+New name:	Novo nome:
+Stop server “	Primeiro pare o servidor “
+” first.	”.
+A world backup is in progress — wait for it to finish.	Um backup do mundo está em andamento — espere terminar.
+This server lives in the program's own folder, so it can't be deleted from here. Close the program and delete the folder manually.	Este servidor fica na própria pasta do programa, então não pode ser excluído daqui. Feche o programa e apague a pasta manualmente.
+Delete server “	Excluir o servidor “
+”?\n\nThe folder 	”?\n\nA pasta 
+ will be moved to the Recycle Bin, where it can be restored.	 será movida para a Lixeira, de onde pode ser restaurada.
+Deleting the server...	Excluindo o servidor...
+Server “	Servidor “
+” deleted (folder is in the Recycle Bin).	” excluído (a pasta está na Lixeira).
+The folder doesn't exist yet: 	A pasta ainda não existe: 
+No server selected.	Nenhum servidor selecionado.
+No backups yet. Click “Create backup” (works on a running server too) or turn on “Auto backups”.	Ainda não há cópias. Clique em “Criar backup” (funciona também com o servidor rodando) ou ative “Backups automáticos”.
+ MB	 MB
+Restore	Restaurar
+Delete	Excluir
+Delete backup 	Excluir o backup 
+? The file goes to the Recycle Bin.	? O arquivo vai para a Lixeira.
+Stop the server first.	Primeiro pare o servidor.
+Restore the world from 	Restaurar o mundo a partir de 
+The current world is saved as a separate backup before it is replaced.	O mundo atual é salvo como um backup separado antes de ser substituído.
+Restoring the world...	Restaurando o mundo...
+World restored from 	Mundo restaurado a partir de 
+Advanced settings saved (parameters changed: 	Configurações avançadas salvas (parâmetros alterados: 
+). They take effect after a server restart.	). Elas valem após reiniciar o servidor.
+Max players must be a number from 1 to 1000.	O máximo de jogadores deve ser um número de 1 a 1000.
+Port must be a number from 1 to 65535.	A porta deve ser um número de 1 a 65535.
+Settings saved. They take effect after a server restart.	Configurações salvas. Elas valem após reiniciar o servidor.
+Could not save the settings: 	Não foi possível salvar as configurações: 
+Cancel	Cancelar
+The program is already running.	O programa já está aberto.
+Installing: 	Instalando: 
+Server: 	Servidor: 
+Click “Start” to run it.	Clique em “Iniciar” para ligá-lo.
+Failed: 	Falhou: 
+64-bit Windows is required: modern Minecraft servers don't run on a 32-bit system.	É necessário Windows de 64 bits: os servidores modernos de Minecraft não rodam em um sistema de 32 bits.
+Loading the list of versions and loaders...	Carregando a lista de versões e loaders...
+Loading versions...	Carregando versões...
+Check your internet connection and try again.	Verifique sua conexão com a internet e tente de novo.
+Could not create the folder: 	Não foi possível criar a pasta: 
+Creating server “	Criando o servidor “
+” in folder 	” na pasta 
+Installing...	Instalando...
+” is ready. Click “Start”.	” está pronto. Clique em “Iniciar”.
+Players install OptiFine themselves: the “OptiFine for players” button on the right opens the official download page.	Os jogadores instalam o OptiFine por conta própria: o botão “OptiFine para jogadores” à direita abre a página oficial de download.
+To let friends join over the internet: install Playit.gg (button on the right), create a tunnel on the site for 	Para seus amigos entrarem pela internet: instale o Playit.gg (botão à direita), crie no site um túnel para 
+Minecraft Java to 127.0.0.1, port 	Minecraft Java em 127.0.0.1, porta 
+, and paste its address into “Address for friends”.	, e cole o endereço dele em “Endereço para amigos”.
+Check your internet and create the server again. The incomplete folder 	Verifique a internet e crie o servidor de novo. A pasta incompleta 
+ can be deleted.	 pode ser excluída.
+Login password (not on Vanilla)	Senha de acesso (não no Vanilla)
+Login password (on Paper — use a plugin from the Plugins page)	Senha de acesso (no Paper — use um plugin da página Plugins)
+Password turned off. Takes effect on the next server start.	Senha desativada. Vale a partir do próximo início do servidor.
+Warning: cracked accounts are allowed, so now anyone can join under someone else's name.	Atenção: contas piratas são permitidas, então agora qualquer um pode entrar com o nome de outra pessoa.
+Password turned on. Players type /register password password on first join and /login password after that.	Senha ativada. Os jogadores digitam /register senha senha na primeira entrada e /login senha depois disso.
+Could not change the password mod: 	Não foi possível alterar o mod de senhas: 
+Downloading the password mod for 	Baixando o mod de senhas para 
+Installing the mod...	Instalando o mod...
+.	.
+Password turned on (mod 	Senha ativada (mod 
+). Takes effect on the next server start.	). Vale a partir do próximo início do servidor.
+The server isn't running: there's nobody to send the command to.	O servidor não está rodando: não há para quem enviar o comando.
+The world hasn't been created yet (folder “	O mundo ainda não foi criado (pasta “
+” not found).	” não encontrada).
+Delete the world (	Excluir o mundo (
+) and generate a new one on the next start?\n\nThe folders go to the Recycle Bin and can be restored from there until it is emptied.	) e gerar um novo no próximo início?\n\nAs pastas vão para a Lixeira e podem ser restauradas de lá até ela ser esvaziada.
+World “	Mundo “
+” deleted (to the Recycle Bin). The server will generate a new one on the next start.	” excluído (para a Lixeira). O servidor vai gerar um novo no próximo início.
+Could not delete the world folder: 	Não foi possível excluir a pasta do mundo: 
+Could not restart the program: 	Não foi possível reiniciar o programa: 
+Running	Rodando
+Up: 2 h 14 min	Ativo: 2 h 14 min
+Restart server	Reiniciar servidor
+Starting server “Survival” (memory up to 6 GB)...	Iniciando o servidor “Sobrevivência” (memória até 6 GB)...
+ GB	 GB
+Installation is in progress and servers are running: 	Uma instalação está em andamento e há servidores rodando: 
+. Abort the installation, stop the servers and close the program?	. Cancelar a instalação, parar os servidores e fechar o programa?
+Installation is in progress. Abort it and close the program?	Uma instalação está em andamento. Cancelar e fechar o programa?
+The servers are still stopping. Kill them?\nUnsaved world changes from the last few minutes may be lost.	Os servidores ainda estão parando. Forçar o encerramento?\nAlterações não salvas dos mundos nos últimos minutos podem ser perdidas.
+” is running. Stop it and close the program?	” está rodando. Parar e fechar o programa?
+Servers running right now: 	Servidores rodando agora: 
+. Stop them all and close the program?	. Parar todos e fechar o programa?
+No server yet	Nenhum servidor ainda
+Stopped	Parado
+Start server	Iniciar servidor
+First paste the tunnel address that playit.gg gave you.	Primeiro cole aqui o endereço do túnel que o playit.gg deu para você.
+Address copied: 	Endereço copiado: 
+Could not copy: 	Não foi possível copiar: 
+Playit.gg isn't installed on this computer. It lets friends join over the internet.\n\n	O Playit.gg não está instalado neste computador. Ele permite que seus amigos entrem pela internet.\n\n
+Open the playit.gg download page?	Abrir a página de download do playit.gg?
+server.properties appears after the first server start.	O server.properties aparece depois do primeiro início do servidor.
+Changes to server.properties take effect after a server restart.	Alterações no server.properties valem após reiniciar o servidor.
+Could not open 	Não foi possível abrir 
+From this PC: localhost	Deste PC: localhost
+\nFrom home network: 	\nDa rede doméstica: 
+\nVia Radmin VPN: 	\nPelo Radmin VPN: 
+Import CurseForge pack	Importar modpack do CurseForge
+File (.zip) or CurseForge share link:	Arquivo (.zip) ou link share do CurseForge:
+Browse...	Выбрать...	Escolher...
+Browse...	Обзор...	Procurar...
+Choose a CurseForge pack archive	Escolha um arquivo de modpack do CurseForge
+CurseForge Pack (*.zip)|*.zip|All files (*.*)|*.*	CurseForge Pack (*.zip)|*.zip|Todos os arquivos (*.*)|*.*
+CurseForge API key (optional):	Chave de API do CurseForge (opcional):
+Without a key: zip packs via Modrinth (from modlist.html). Share links require a key.\n	Sem chave: modpacks zip pelo Modrinth (a partir do modlist.html). Links share exigem uma chave.\n
+With a key: exact versions from CurseForge, share links work. Get one at console.curseforge.com	Com chave: versões exatas do CurseForge, links share funcionam. Consiga uma em console.curseforge.com
+Import	Importar
+Log:	Log:
+Close	Fechar
+Enter the path to a pack zip or a CurseForge share link.	Informe o caminho de um zip de modpack ou um link share do CurseForge.
+Downloaded: 	Baixados: 
+Error: 	Erro: 
+Done: 	Concluído: 
+ installed, 	 instalados, 
+ skipped	 ignorados
+Restart the server to load the mods.	Reinicie o servidor para carregar os mods.
+Pack: MC 	Modpack: MC 
+, loader: 	, loader: 
+, mods in manifest: 	, mods no manifest: 
+, in modlist.html: 	, no modlist.html: 
+Warning: the pack's loader (	Atenção: o loader do modpack (
+) differs from the server's loader (	) é diferente do loader do servidor (
+Warning: the pack's MC version (	Atenção: a versão do MC do modpack (
+) differs from the server's version (	) é diferente da versão do servidor (
+Could not read the archive: 	Não foi possível ler o arquivo: 
+Downloading 0 of 	Baixando 0 de 
+ of 	 de 
+New server	Novo servidor
+Loader	Loader
+Minecraft version	Versão do Minecraft
+Name	Nome
+Choose an empty folder for the server	Escolha uma pasta vazia para o servidor
+Allow cracked accounts (no license needed)	Permitir contas piratas (sem licença)
+Login password (protects player names)	Senha de acesso (protege os nomes dos jogadores)
+I accept the Minecraft license agreement (EULA)	Aceito o contrato de licença do Minecraft (EULA)
+Read the agreement: 	Ler o contrato: 
+Create	Criar
+OptiFine (Vanilla server)	OptiFine (servidor Vanilla)
+Specify the server's version, name and folder.	Informe a versão, o nome e a pasta do servidor.
+The folder is not empty:\n	A pasta não está vazia:\n
+\n\nChoose an empty folder or change the name.	\n\nEscolha uma pasta vazia ou mude o nome.
+Invalid folder path: 	Caminho de pasta inválido: 
+Message to 	Mensagem para 
+Message for 	Mensagem para 
+Send	Enviar
+Search plugins...	Buscar plugins...
+Search mods...	Buscar mods...
+Popular	Populares
+All	Todos
+Economy	Economia
+Utility	Utilitários
+Minigames	Minijogos
+Management	Gerenciamento
+Social	Social
+Game mechanics	Mecânicas de jogo
+Optimization	Otimização
+World generation	Geração de mundo
+Transportation	Transporte
+Equipment	Equipamento
+Libraries	Bibliotecas
+Tech	Tecnologia
+Mechanics	Mecânicas
+Storage	Armazenamento
+Magic	Magia
+Mobs	Mobs
+Food	Comida
+Decoration	Decoração
+More	Mais
+Installed	Установленные	Instalados
+Installed	Установлен	Instalado
+Install	Instalar
+Details	Detalhes
+Folder	Pasta
+Stop the server first: the pack overwrites its mods and settings.	Primeiro pare o servidor: o modpack sobrescreve os mods e as configurações dele.
+Create a server on the My servers page first.	Primeiro crie um servidor na página Meus servidores.
+Plugins run on Paper servers. Create a server with the Paper loader on the My servers page and the plugin catalog appears here.	Plugins funcionam em servidores Paper. Crie um servidor com o loader Paper na página Meus servidores e o catálogo de plugins aparece aqui.
+This is a Paper server: it runs plugins, not mods. Open the Plugins page.	Este é um servidor Paper: ele usa plugins, não mods. Abra a página Plugins.
+Players install OptiFine into their own game (version 	Os jogadores instalam o OptiFine no próprio jogo (versão 
+); the server doesn't need it. Download page: optifine.net/downloads	); o servidor não precisa dele. Página de download: optifine.net/downloads
+Vanilla doesn't load mods. For mods, create a Fabric, Forge or NeoForge server.	O Vanilla não carrega mods. Para usar mods, crie um servidor Fabric, Forge ou NeoForge.
+Loading...	Carregando...
+Nothing found for 	Nada encontrado para 
+Found: 	Encontrados: 
+No plugins yet.	Ainda não há plugins.
+No mods yet.	Ainda não há mods.
+Installed: 	Установлено: 	Instalados: 
+Installed: 	Установлен: 	Instalado: 
+Pick a project in the list	Escolha um projeto na lista
+Author: 	Autor: 
+Downloads: 	Downloads: 
+Followers: 	Seguidores: 
+Updated: 	Atualizado: 
+Version: …	Versão: …
+Version: 	Versão: 
+No build for 	Sem build para 
+Plugin	Plugin
+Mod	Mod
+Delete 	Excluir 
+Deleted. Restart the server.	Excluído. Reinicie o servidor.
+Delete failed: 	Falha ao excluir: 
+Downloading...	Baixando...
+Installed 	Instalado 
+ — restart the server to load it.	 — reinicie o servidor para carregá-lo.
+Advanced settings — 	Configurações avançadas — 
+The server is running: changes apply after a restart. 	O servidor está rodando: as alterações valem após reiniciar. 
+Changes apply on the next server start. 	As alterações valem no próximo início do servidor. 
+Only the changed lines are rewritten in the file; everything else stays as it was.	Só as linhas alteradas são reescritas no arquivo; todo o resto fica como estava.
+Open in Notepad	Abrir no Bloco de Notas
+server.properties appears after the first server start — only the main settings are available for now.	O server.properties aparece depois do primeiro início do servidor — por enquanto só as configurações principais estão disponíveis.
+On	Ativado
+ bl.	 bl.
+ ch.	 ch.
+ min	 min
+This needs a whole number: 	Aqui é preciso um número inteiro: 
+Could not save: 	Não foi possível salvar: 
+Java is still missing after the download — the server was not started.	O Java continua faltando após o download — o servidor não foi iniciado.
+ not found, downloading it.	 não encontrado, baixando.
+Downloading Java...	Baixando o Java...
+Port 	A porta 
+ is already used by server “	 já está em uso pelo servidor “
+”.	”.
+ is already in use — most likely a server is running in another program or window.	 já está em uso — provavelmente há um servidor rodando em outro programa ou janela.
+ The server was not started.	 O servidor não foi iniciado.
+Change the port of “	Mudar a porta de “
+” to 	” para 
+ and start it?\nFriends will then need the address with this port.	 e iniciá-lo?\nSeus amigos vão precisar do endereço com essa porta.
+Could not change the port: 	Não foi possível mudar a porta: 
+The server port is now 	A porta do servidor agora é 
+Running servers are given {0} GB of the computer's {1} GB of memory — it may slow down. Server memory is set on the Settings page.	Os servidores rodando receberam {0} GB dos {1} GB de memória do computador — ele pode ficar lento. A memória do servidor é ajustada na página Configurações.
+Could not start the server: 	Não foi possível iniciar o servidor: 
+Starting server “	Iniciando o servidor “
+” (memory up to 	” (memória até 
+ GB)...	 GB)...
+The server is already stopping. Kill it?\nUnsaved world changes from the last few minutes may be lost.	O servidor já está parando. Forçar o encerramento?\nAlterações não salvas do mundo nos últimos minutos podem ser perdidas.
+Stopping the server...	Parando o servidor...
+Server stopped.	Servidor parado.
+The server exited with an error (code 	O servidor fechou com um erro (código 
+). The reason is usually in the lines above.	). A causa costuma estar nas linhas acima.
+The server crashes too often (3 times in 10 minutes) — auto-restart is paused until you start it manually.	O servidor está caindo com muita frequência (3 vezes em 10 minutos) — o reinício automático fica pausado até você iniciá-lo manualmente.
+The server crashed — restarting in 5 seconds...	O servidor caiu — reiniciando em 5 segundos...
+Could not send the command: 	Não foi possível enviar o comando: 
+Up: 	Ativo: 
+{0} h {1} min	{0} h {1} min
+{0} min {1} s	{0} min {1} s
+The server did not confirm the save — copying the world as is.	O servidor não confirmou o salvamento — copiando o mundo assim mesmo.
+The server is starting or stopping right now — wait a moment.	O servidor está iniciando ou parando agora — espere um pouco.
+There's no world yet: it appears after the first server start.	Ainda não há mundo: ele aparece depois do primeiro início do servidor.
+Auto backup: copying the world...	Backup automático: copiando o mundo...
+Backing up the world...	Fazendo backup do mundo...
+Backup ready: 	Backup pronto: 
+ (busy files skipped: 	 (arquivos em uso ignorados: 
+Backup failed: 	O backup falhou: 
+Server restart in {0} min.	O servidor reinicia em {0} min.
+Server restart in {0} s.	O servidor reinicia em {0} s.
+Scheduled server restart.	Reinício agendado do servidor.
+Schedule saved: 	Agendamento salvo: 
+auto start	início automático
+restart after a crash	reinício após uma queda
+Restart after a crash	Reiniciar após uma queda
+backup every {0} h (keep {1})	backup a cada {0} h (manter {1})
+restart at 	reinício às 
+command every {0} min	comando a cada {0} min
+everything is off	tudo desativado
+Schedule — 	Agendamento — 
+Tasks run while the program is open. Several servers can run at once — each has its own schedule.	As tarefas rodam enquanto o programa está aberto. Vários servidores podem rodar ao mesmo tempo — cada um tem o seu agendamento.
+Start together with the program	Iniciar junto com o programa
+The server starts by itself as soon as you open SM Host.	O servidor liga sozinho assim que você abre o SM Host.
+After 5 seconds. If it crashes 3 times in 10 minutes, it stops trying and waits for you.	Depois de 5 segundos. Se cair 3 vezes em 10 minutos, para de tentar e espera por você.
+Auto backup of the world	Backup automático do mundo
+Made on the fly without kicking players. Old auto backups are deleted automatically.	Feito com o servidor rodando, sem expulsar ninguém. Backups automáticos antigos são apagados sozinhos.
+Every	A cada
+ h	 h
+Keep	Manter
+	
+Restart every day at	Reiniciar todo dia às
+Players are warned in chat 5 minutes, 1 minute and 10 seconds before.	Os jogadores são avisados no chat 5 minutos, 1 minuto e 10 segundos antes.
+Timed command	Comando agendado
+For example, a chat reminder: say Join our Discord!	Por exemplo, um lembrete no chat: say Entre no nosso Discord!
+Restart time must look like HH:MM, for example 04:00.	O horário de reinício deve estar no formato HH:MM, por exemplo 04:00.
+Enter the command to send.	Digite o comando que será enviado.
+Nether	Nether
+Overworld	Superfície
+Deep Dark	Escuridão Profunda
+Purple night	Noite roxa
+Copy selection	Copiar seleção
+Copy all	Copiar tudo
+No players	Nenhum jogador
+One-click Minecraft server	Servidor de Minecraft em um clique
+Loading servers…	Carregando servidores…
+Preparing the interface…	Preparando a interface…
+Almost ready…	Quase pronto…
+Server description (MOTD)	Descrição do servidor (MOTD)
+Hardcore (one life)	Hardcore (uma vida só)
+PvP — players can hurt each other	PvP — jogadores podem se atacar
+Force game mode on join	Forçar o modo de jogo ao entrar
+Allow flight (needed by some mods)	Permitir voo (alguns mods precisam)
+Command blocks	Blocos de comando
+Spawn protection	Proteção do spawn
+World seed (for a new world)	Seed do mundo (para um mundo novo)
+Generate structures	Gerar estruturas
+Allow the Nether	Permitir o Nether
+Monsters	Monstros
+Animals	Animais
+Villagers	Aldeões
+View distance	Distância de renderização
+Simulation distance	Distância de simulação
+Entity visibility range	Alcance de visibilidade de entidades
+World radius, blocks	Raio do mundo, blocos
+Synchronous chunk writes (safer, slower)	Gravação síncrona de chunks (mais segura, mais lenta)
+Tick watchdog, ms (-1 = off)	Watchdog de tick, ms (-1 = desligado)
+Licensed accounts only	Só contas originais
+Whitelist	Lista branca
+Kick players not on the whitelist	Expulsar quem não está na lista branca
+Require signed chat	Exigir chat assinado
+Operator permission level	Nível de permissão de operadores
+Function permission level	Nível de permissão de funções
+Idle kick (0 = off)	Expulsão por inatividade (0 = desligado)
+Hide players in the server list	Ocultar jogadores na lista de servidores
+Block proxy and VPN connections	Bloquear conexões por proxy e VPN
+Show console commands to operators	Mostrar aos operadores os comandos do console
+Log player IPs	Registrar os IPs dos jogadores
+Bind IP (empty = all)	IP de vínculo (vazio = todos)
+Respond to server list pings	Responder a pings da lista de servidores
+Query protocol	Protocolo Query
+Query port	Porta do Query
+RCON remote console	Console remoto RCON
+RCON port	Porta do RCON
+RCON password	Senha do RCON
+Resource pack URL	URL do pacote de recursos
+Require the resource pack	Pacote de recursos obrigatório
+Resource pack prompt	Mensagem do pacote de recursos
+Network compression threshold, bytes	Limite de compressão da rede, bytes
+Packet rate limit (0 = off)	Limite de pacotes (0 = desligado)
+General	Geral
+World	Mundo
+Players and access	Jogadores e acesso
+Network	Rede
+Other	Outros
+Essential commands and features: /spawn, /home, /warp.	Comandos e recursos essenciais: /spawn, /home, /warp.
+Advanced permission management.	Gerenciamento avançado de permissões.
+Placeholders for other plugins.	Placeholders para outros plugins.
+A powerful in-game world editor.	Um editor de mundo poderoso dentro do jogo.
+Lets newer Minecraft clients join.	Permite a entrada de clientes com versões mais novas do Minecraft.
+Modern rendering and performance optimization.	Otimização moderna de renderização e desempenho.
+Server logic optimization without gameplay changes.	Otimização da lógica do servidor sem mudar a jogabilidade.
+Contraptions, belts and automation.	Engenhocas, esteiras e automação.
+Vanilla-style cooking and farming.	Culinária e agricultura no estilo vanilla.
+Teleport stones across the world.	Pedras de teleporte pelo mundo.
+Normal	Обычный	Normal
+World type (for a new world)	Tipo de mundo (para um mundo novo)
+Flat	Plano
+Large biomes	Grandes biomas
+Amplified	Amplificado
+Single biome	Bioma único

@@ -1,0 +1,540 @@
+# SM Host UI strings: Українська. English text<TAB>translation; English<TAB>Russian<TAB>translation where one English text has several meanings.
+# Leading/trailing spaces matter: strings are glued to names and numbers in the code. \n = line break.
+Fabric: a lightweight mod loader. Without mods the game stays vanilla, players don't need to install anything.	Fabric: легке ядро для модів. Без модів гра лишається звичайною, гравцям нічого не треба встановлювати.
+Forge: the classic mod loader. Players need the same Forge version and the same mods.	Forge: класичне ядро для модів. Гравцям потрібен Forge тієї ж версії і ті самі моди.
+NeoForge: Forge's successor for new versions. Players need NeoForge and the same mods.	NeoForge: наступник Forge для нових версій. Гравцям потрібен NeoForge і ті самі моди.
+Paper: a fast server with plugins (Bukkit/Spigot/Paper). Players don't need anything; plugins are on the Plugins page.	Paper: швидкий сервер із плагінами (Bukkit/Spigot/Paper). Гравцям нічого не потрібно, плагіни — на сторінці «Плагіни».
+OptiFine only works in the game, it can't be installed on a server. A regular Vanilla server will be created, 	OptiFine працює лише в грі, на сервер він не встановлюється. Буде створено звичайний сервер Vanilla, 
+and the program will show a button with an OptiFine link for players.	а в програмі з'явиться кнопка з посиланням на OptiFine для гравців.
+Vanilla: the original Mojang server without mods.	Vanilla: оригінальний сервер Mojang без модів.
+Mojang returned an empty version list.	Mojang повернув порожній список версій.
+No password needed: the server only lets in licensed accounts, Mojang verifies them.	Пароль не потрібен: сервер пускає лише ліцензійні акаунти, їх перевіряє Mojang.
+On Paper, passwords come from an auth plugin on the Plugins page after the server is created.	На Paper паролі дає плагін авторизації зі сторінки «Плагіни» після створення сервера.
+A password isn't possible here: Vanilla doesn't load mods. For passwords without mods on the players' side, choose Fabric.	Пароль тут неможливий: Vanilla не завантажує моди. Для паролів без модів у гравців виберіть Fabric.
+No server-side password mod for 	Немає серверного мода з паролями для 
+: player names won't be protected.	: ніки гравців не будуть захищені.
+Players type /register password password on first join and /login password after that.	Гравці вводять /register пароль пароль під час першого входу і /login пароль надалі.
+Mojang Studios: the game and its server (Vanilla), the version list, Log4Shell protection.	Mojang Studios: сама гра та її сервер (Vanilla), список версій, захист від Log4Shell.
+The fast Paper server software for plugin servers.	Швидке ядро Paper для серверів із плагінами.
+A lightweight mod loader.	Легке ядро для модів.
+The classic mod loader for mods and big modpacks.	Класичне ядро для модів і великих збірок.
+A modern mod loader, the successor of Forge.	Сучасне ядро для модів, наступник Forge.
+The mod and plugin catalog: search, icons and downloads right in the program.	Каталог модів і плагінів: пошук, іконки та завантаження просто з програми.
+Modpacks you can import onto a server.	Збірки модів, які можна імпортувати на сервер.
+Java (Temurin) that the program downloads for servers by itself.	Java (Temurin), яку програма сама завантажує для серверів.
+The tunnel your friends use to join the server over the internet.	Тунель, через який друзі заходять на сервер з інтернету.
+A virtual LAN for playing with friends.	Віртуальна локальна мережа для гри з друзями.
+Mods that add a login password to the server.	Моди з паролем для входу на сервер.
+Website	Сайт
+Thanks to the projects SM Host is built on	Дякуємо проєктам, на яких тримається SM Host
+Version 	Версія 
+version 	версія 
+A panel for your own Minecraft servers: creates, runs and looks after them. One exe, nothing to install.	Панель для власних серверів Minecraft: створює, запускає і наглядає за ними. Один exe, без встановлення.
+Authors	Автори
+SM Host is an unofficial program. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang AB.	SM Host — неофіційна програма. Це не офіційний продукт Minecraft: він не схвалений Mojang чи Microsoft і не пов'язаний з ними. Minecraft — товарний знак Mojang AB.
+ is not in the Mojang version list.	 немає в списку версій Mojang.
+Step 1 of 4. Java 	Крок 1 з 4. Java 
+Step 2 of 4. Loader 	Крок 2 з 4. Ядро 
+ for Minecraft 	 для Minecraft 
+Fabric doesn't support Minecraft 	Fabric не підтримує Minecraft 
+there is no Forge for Minecraft {0}.	для Minecraft {0} немає Forge.
+there is no NeoForge for Minecraft {0}.	для Minecraft {0} немає NeoForge.
+Step 3 of 4. Mods...	Крок 3 з 4. Моди...
+On Paper, passwords come from an auth plugin on the Plugins page.	На Paper паролі дає плагін авторизації зі сторінки «Плагіни».
+WARNING: no password mod for 	УВАГА: немає мода з паролями для 
+. Player names are not protected.	. Ніки гравців не захищені.
+Passwords are off: with cracked accounts allowed, anyone can join under someone else's name.	Паролі вимкнено: коли дозволені піратські акаунти, будь-хто може зайти під чужим ніком.
+Step 4 of 4. Settings...	Крок 4 з 4. Налаштування...
+Mojang doesn't publish a server for this version.	для цієї версії Mojang не публікує сервер.
+the Minecraft server	сервер Minecraft
+the downloaded server is corrupted (checksum mismatch).	завантажений сервер пошкоджений (не збіглася контрольна сума).
+there are no Paper builds for Minecraft {0}.	для Minecraft {0} немає збірок Paper.
+the downloaded Paper is corrupted (checksum mismatch).	завантажений Paper пошкоджений (не збіглася контрольна сума).
+log protection	захист журналу
+the Log4Shell protection file is corrupted.	файл захисту від Log4Shell пошкоджений.
+Running the loader installer. It downloads libraries, this can take a few minutes...	Запускаю інсталятор ядра. Він завантажує бібліотеки, це може тривати кілька хвилин...
+loader, step 	ядро, крок 
+the loader installer didn't finish in 25 minutes.	інсталятор ядра не завершився за 25 хвилин.
+the loader installer failed (code 	інсталятор ядра завершився з помилкою (код 
+). Last message: 	). Останнє повідомлення: 
+the installer finished, but the loader's launch file was not found.	інсталятор відпрацював, але файл запуску ядра не знайдено.
+the downloaded mod 	завантажений мод 
+ is corrupted (checksum mismatch).	 пошкоджений (не збіглася контрольна сума).
+Could not find a dependency of mod 	Не знайдено залежність мода 
+ for 	 для 
+: the mod may fail to load.	: мод може не запуститися.
+Downloading Java 	Завантажую Java 
+ (about 50 MB)...	 (близько 50 МБ)...
+Adoptium returned no build of Java 	Adoptium не повернув збірку Java 
+the downloaded Java archive is corrupted (checksum mismatch).	завантажений архів Java пошкоджений (не збіглася контрольна сума).
+unpacking Java	розпакування Java
+java.exe not found after unpacking.	після розпакування не знайдено java.exe.
+no response from 	немає відповіді від 
+Invalid CurseForge API key	Неправильний API-ключ CurseForge
+The link is invalid or expired	Посилання недійсне або застаріле
+no response from api.curseforge.com (	немає відповіді від api.curseforge.com (
+could not download 	не вдалося завантажити 
+ from 	 з 
+manifest.json not found in the archive.	у архіві не знайдено manifest.json.
+ — the API key is invalid or expired	 — API-ключ неправильний або прострочений
+ — authorization required	 — потрібна авторизація
+Switching to Modrinth...	Перемикаюся на Modrinth...
+mod 	Мод 	Мод 
+mod 	мод 	мод 
+file not found	файл не знайдено
+download disabled by the author; download it manually	автор заборонив завантаження; завантажте вручну
+download unavailable; download it manually	завантаження недоступне; завантажте вручну
+no data; download it manually	немає даних; завантажте вручну
+no version for 	немає версії для 
+Importing by a CurseForge link requires an API key.\nGet one for free at console.curseforge.com	Для імпорту за посиланням CurseForge потрібен API-ключ.\nОтримати безкоштовно: console.curseforge.com
+Could not parse the link. Expected:\nhttps://www.curseforge.com/minecraft/share/CODE	Не вдалося розібрати посилання. Очікується:\nhttps://www.curseforge.com/minecraft/share/КОД
+The link code is empty.	Порожній код посилання.
+Fetching project data...	Отримую дані про проєкт...
+Project 	Проєкт 
+Fetching pack files for 	Отримую файли збірки 
+No files found for pack “	Не знайдено файлів для збірки «
+”	»
+Pack file “	Файл збірки «
+” is unavailable (downloadUrl=null); download it manually	» недоступний (downloadUrl=null); завантажте вручну
+Downloading 	Скачиваю 	Завантажую 
+Downloading 	Загружаю 	Завантажую 
+Reading the archive...	Читаю архів...
+Installing mods (	Встановлюю моди (
+Installing mod 	Встановлюю мод 
+downloadUrl=null; download it manually	downloadUrl=null; завантажте вручну
+no version for MC 	немає версії для MC 
+Home	Головна
+My servers	Мої сервери
+Plugins	Плагіни
+Mods	Моди
+Backups	Резервные копии	Резервні копії
+Backups	Бэкапы	Бекапи
+Settings	Налаштування
+Start	Запустити
+Stop	Зупинити
+Restart	Перезапустити
+Memory	Пам'ять
+Players	Гравці
+Copy	Копіювати
+Create server	Створити сервер
+Console	Консоль
+Files	Файли
+The chart appears once the server is running	Графік з'явиться, коли сервер запрацює
+Stop server	Зупинити сервер
+Delete server	Видалити сервер
+Server folder	Тека сервера
+Mods / plugins	Моди / плагіни
+Mod configs	Налаштування модів (config)
+Logs	Журнали (logs)
+World folder	Тека світу
+Create backup	Створити бекап
+Open folder	Відкрити теку
+Auto backups	Автобекапи
+Schedule and automation	Розклад і автоматизація
+Login password	Пароль для входу
+Peaceful	Мирна
+Easy	Легка
+Normal	Нормальная	Нормальна
+Hard	Складна
+Survival	Виживання
+Creative	Творчество	Творчість
+Creative	Творческий	Творчий
+Adventure	Приключение	Пригода
+Adventure	Приключения	Пригоди
+Spectator	Спостерігач
+PvP (players can hurt each other)	PvP (гравці можуть атакувати одне одного)
+Whitelist (allowed players only)	Білий список (лише дозволені гравці)
+Save	Зберегти
+Advanced settings	Розширені налаштування
+Recreate world	Перестворити світ
+Kick from the server (kick)	Вигнати з сервера (kick)
+Ban (ban)	Забанити (ban)
+Message...	Написати...
+Take operator rights (deop)	Забрати права оператора (deop)
+Give operator rights (op)	Видати права оператора (op)
+Server memory, GB	Пам'ять серверу, ГБ
+Description (MOTD)	Опис (MOTD)
+Max players	Максимум гравців
+Difficulty	Складність
+Game mode	Режим гри
+Port	Порт
+Theme	Тема
+Language	Мова
+Servers: 	Серверів: 
+Overview of the selected server	Огляд вибраного сервера
+Manage your Minecraft servers	Керуйте своїми серверами Minecraft
+Paper plugins from Modrinth for your server	Плагіни Paper з Modrinth для вашого сервера
+Mods from Modrinth for your server	Моди з Modrinth для вашого сервера
+World copies of the selected server	Копії світу вибраного сервера
+Server and program settings	Параметри сервера і програми
+Who made SM Host and what it is built on	Хто зробив SM Host і на чому він тримається
+ slots	 місць
+No servers yet	Серверів поки немає
+Pick a version and a loader — the program downloads the rest	Виберіть версію і ядро — решту програма завантажить сама
+Recent events	Останні події
+Connection	Підключення
+Address for friends (from playit.gg):	Адреса для друзів (з playit.gg):
+Players online	Гравці онлайн
+No servers yet. Click “Create server”: pick a version and a loader, the program downloads everything else.	Серверів поки немає. Натисніть «Створити сервер»: виберіть версію і ядро, решту програма завантажить сама.
+Server	Сервер
+World, files, schedule	Світ, файли, розклад
+Program	Програма
+Stopping...	Зупиняється...
+Starting...	Запускається...
+Rename...	Перейменувати...
+Delete server...	Видалити сервер...
+Rename server	Перейменувати сервер
+New name:	Нова назва:
+Stop server “	Спочатку зупиніть сервер «
+” first.	».
+A world backup is in progress — wait for it to finish.	Зараз робиться резервна копія світу — дочекайтеся її завершення.
+This server lives in the program's own folder, so it can't be deleted from here. Close the program and delete the folder manually.	Цей сервер лежить у теці самої програми, тому видалити його звідси не можна. Закрийте програму і видаліть теку вручну.
+Delete server “	Видалити сервер «
+”?\n\nThe folder 	»?\n\nТека 
+ will be moved to the Recycle Bin, where it can be restored.	 буде переміщена до Кошика — звідти її можна відновити.
+Deleting the server...	Видалення сервера...
+Server “	Сервер «
+” deleted (folder is in the Recycle Bin).	» видалено (тека в Кошику).
+The folder doesn't exist yet: 	Теки поки немає: 
+No server selected.	Сервер не вибрано.
+No backups yet. Click “Create backup” (works on a running server too) or turn on “Auto backups”.	Копій поки немає. Натисніть «Створити бекап» (можна й на працюючому сервері) або увімкніть «Автобекапи».
+ MB	 МБ
+Restore	Відновити
+Delete	Видалити
+Delete backup 	Видалити копію 
+? The file goes to the Recycle Bin.	? Файл піде до Кошика.
+Stop the server first.	Спочатку зупиніть сервер.
+Restore the world from 	Відновити світ з копії 
+The current world is saved as a separate backup before it is replaced.	Поточний світ перед заміною збережеться окремою копією.
+Restoring the world...	Відновлення світу...
+World restored from 	Світ відновлено з копії 
+Advanced settings saved (parameters changed: 	Розширені налаштування збережено (змінено параметрів: 
+). They take effect after a server restart.	). Вони застосуються після перезапуску сервера.
+Max players must be a number from 1 to 1000.	Максимум гравців — число від 1 до 1000.
+Port must be a number from 1 to 65535.	Порт — число від 1 до 65535.
+Settings saved. They take effect after a server restart.	Налаштування збережено. Вони застосуються після перезапуску сервера.
+Could not save the settings: 	Не вдалося зберегти налаштування: 
+Cancel	Скасувати
+The program is already running.	Програму вже запущено.
+Installing: 	Встановлення: 
+Server: 	Сервер: 
+Click “Start” to run it.	Натисніть «Запустити», щоб увімкнути його.
+Failed: 	Не вдалося: 
+64-bit Windows is required: modern Minecraft servers don't run on a 32-bit system.	Потрібна 64-розрядна Windows: сучасні сервери Minecraft не працюють на 32-розрядній системі.
+Loading the list of versions and loaders...	Завантажую список версій і ядер...
+Loading versions...	Завантаження списку версій...
+Check your internet connection and try again.	Перевірте підключення до інтернету і спробуйте ще раз.
+Could not create the folder: 	Не вдалося створити теку: 
+Creating server “	Створюю сервер «
+” in folder 	» у теці 
+Installing...	Встановлення...
+” is ready. Click “Start”.	» готовий. Натисніть «Запустити».
+Players install OptiFine themselves: the “OptiFine for players” button on the right opens the official download page.	OptiFine гравці встановлюють собі самі: кнопка «OptiFine для гравців» праворуч відкриває офіційну сторінку завантаження.
+To let friends join over the internet: install Playit.gg (button on the right), create a tunnel on the site for 	Щоб друзі могли зайти через інтернет: встановіть Playit.gg (кнопка праворуч), створіть на сайті тунель для 
+Minecraft Java to 127.0.0.1, port 	Minecraft Java на 127.0.0.1, порт 
+, and paste its address into “Address for friends”.	, і вставте його адресу в поле «Адреса для друзів».
+Check your internet and create the server again. The incomplete folder 	Перевірте інтернет і створіть сервер ще раз. Недозавантажену теку 
+ can be deleted.	 можна видалити.
+Login password (not on Vanilla)	Пароль для входу (немає на Vanilla)
+Login password (on Paper — use a plugin from the Plugins page)	Пароль для входу (на Paper — плагіном зі сторінки «Плагіни»)
+Password turned off. Takes effect on the next server start.	Пароль вимкнено. Зміна набуде чинності під час наступного запуску сервера.
+Warning: cracked accounts are allowed, so now anyone can join under someone else's name.	Увага: піратські акаунти дозволені, тому тепер будь-хто може зайти під чужим ніком.
+Password turned on. Players type /register password password on first join and /login password after that.	Пароль увімкнено. Гравці вводять /register пароль пароль під час першого входу і /login пароль надалі.
+Could not change the password mod: 	Не вдалося змінити мод із паролями: 
+Downloading the password mod for 	Завантажую мод із паролями для 
+Installing the mod...	Встановлення мода...
+.	.
+Password turned on (mod 	Пароль увімкнено (мод 
+). Takes effect on the next server start.	). Набуде чинності під час наступного запуску сервера.
+The server isn't running: there's nobody to send the command to.	Сервер не запущено: команду нікому надіслати.
+The world hasn't been created yet (folder “	Світ ще не створювався (теку «
+” not found).	» не знайдено).
+Delete the world (	Видалити світ (
+) and generate a new one on the next start?\n\nThe folders go to the Recycle Bin and can be restored from there until it is emptied.	) і створити новий під час наступного запуску?\n\nТеки підуть до Кошика — звідти їх можна відновити, доки Кошик не очищено.
+World “	Світ «
+” deleted (to the Recycle Bin). The server will generate a new one on the next start.	» видалено (до Кошика). Під час наступного запуску сервер згенерує новий.
+Could not delete the world folder: 	Не вдалося видалити теку світу: 
+Could not restart the program: 	Не вдалося перезапустити програму: 
+Running	Працює
+Up: 2 h 14 min	Запущено: 2 год 14 хв
+Restart server	Перезапустити сервер
+Starting server “Survival” (memory up to 6 GB)...	Запуск сервера «Виживання» (пам'ять до 6 ГБ)...
+ GB	 ГБ
+Installation is in progress and servers are running: 	Триває встановлення, і працюють сервери: 
+. Abort the installation, stop the servers and close the program?	. Перервати встановлення, зупинити сервери і закрити програму?
+Installation is in progress. Abort it and close the program?	Триває встановлення. Перервати його і закрити програму?
+The servers are still stopping. Kill them?\nUnsaved world changes from the last few minutes may be lost.	Сервери ще зупиняються. Завершити їх примусово?\nНезбережені зміни світів за останні хвилини можуть зникнути.
+” is running. Stop it and close the program?	» зараз працює. Зупинити його і закрити програму?
+Servers running right now: 	Зараз працюють сервери: 
+. Stop them all and close the program?	. Зупинити всі і закрити програму?
+No server yet	Сервер не створено
+Stopped	Зупинено
+Start server	Запустити сервер
+First paste the tunnel address that playit.gg gave you.	Спочатку вставте сюди адресу тунелю, яку видав сайт playit.gg.
+Address copied: 	Адресу скопійовано: 
+Could not copy: 	Не вдалося скопіювати: 
+Playit.gg isn't installed on this computer. It lets friends join over the internet.\n\n	Програму Playit.gg на цьому комп'ютері не встановлено. Вона потрібна, щоб друзі могли зайти через інтернет.\n\n
+Open the playit.gg download page?	Відкрити сторінку завантаження playit.gg?
+server.properties appears after the first server start.	Файл server.properties з'явиться після першого запуску сервера.
+Changes to server.properties take effect after a server restart.	Зміни в server.properties набувають чинності після перезапуску сервера.
+Could not open 	Не вдалося відкрити 
+From this PC: localhost	З цього ПК: localhost
+\nFrom home network: 	\nЗ домашньої мережі: 
+\nVia Radmin VPN: 	\nЧерез Radmin VPN: 
+Import CurseForge pack	Імпорт збірки CurseForge
+File (.zip) or CurseForge share link:	Файл (.zip) або посилання CurseForge share:
+Browse...	Выбрать...	Вибрати...
+Browse...	Обзор...	Огляд...
+Choose a CurseForge pack archive	Виберіть архів збірки CurseForge
+CurseForge Pack (*.zip)|*.zip|All files (*.*)|*.*	CurseForge Pack (*.zip)|*.zip|Усі файли (*.*)|*.*
+CurseForge API key (optional):	API-ключ CurseForge (необов'язково):
+Without a key: zip packs via Modrinth (from modlist.html). Share links require a key.\n	Без ключа: zip-збірки через Modrinth (за modlist.html). Для share-посилань ключ обов'язковий.\n
+With a key: exact versions from CurseForge, share links work. Get one at console.curseforge.com	З ключем: точні версії з CurseForge, підтримка share-посилань. Отримати: console.curseforge.com
+Import	Імпортувати
+Log:	Журнал:
+Close	Закрити
+Enter the path to a pack zip or a CurseForge share link.	Вкажіть шлях до zip-архіву збірки або посилання CurseForge share.
+Downloaded: 	Завантажено: 
+Error: 	Помилка: 
+Done: 	Готово: 
+ installed, 	 встановлено, 
+ skipped	 пропущено
+Restart the server to load the mods.	Перезапустіть сервер, щоб моди завантажилися.
+Pack: MC 	Збірка: MC 
+, loader: 	, ядро: 
+, mods in manifest: 	, модів у manifest: 
+, in modlist.html: 	, у modlist.html: 
+Warning: the pack's loader (	Увага: ядро збірки (
+) differs from the server's loader (	) відрізняється від ядра сервера (
+Warning: the pack's MC version (	Увага: версія MC у збірці (
+) differs from the server's version (	) відрізняється від версії сервера (
+Could not read the archive: 	Помилка читання архіву: 
+Downloading 0 of 	Завантажую 0 з 
+ of 	 з 
+New server	Новий сервер
+Loader	Ядро
+Minecraft version	Версія Minecraft
+Name	Назва
+Choose an empty folder for the server	Виберіть порожню теку, в якій лежатиме сервер
+Allow cracked accounts (no license needed)	Дозволити піратські акаунти (вхід без ліцензії)
+Login password (protects player names)	Пароль для входу (захищає ніки гравців)
+I accept the Minecraft license agreement (EULA)	Я приймаю ліцензійну угоду Minecraft (EULA)
+Read the agreement: 	Прочитати угоду: 
+Create	Створити
+OptiFine (Vanilla server)	OptiFine (сервер Vanilla)
+Specify the server's version, name and folder.	Вкажіть версію, назву і теку сервера.
+The folder is not empty:\n	Тека вже зайнята:\n
+\n\nChoose an empty folder or change the name.	\n\nВиберіть порожню теку або змініть назву.
+Invalid folder path: 	Неправильний шлях до теки: 
+Message to 	Написати гравцю 
+Message for 	Повідомлення для 
+Send	Надіслати
+Search plugins...	Пошук плагінів...
+Search mods...	Пошук модів...
+Popular	Популярні
+All	Усі
+Economy	Економіка
+Utility	Утиліти
+Minigames	Мініігри
+Management	Керування
+Social	Спілкування
+Game mechanics	Механіки
+Optimization	Оптимізація
+World generation	Генерація світу
+Transportation	Транспорт
+Equipment	Спорядження
+Libraries	Бібліотеки
+Tech	Техно
+Mechanics	Механіки
+Storage	Зберігання
+Magic	Магія
+Mobs	Моби
+Food	Їжа
+Decoration	Декор
+More	Ще
+Installed	Установленные	Встановлені
+Installed	Установлен	Встановлено
+Install	Встановити
+Details	Докладніше
+Folder	Тека
+Stop the server first: the pack overwrites its mods and settings.	Спочатку зупиніть сервер: збірка перезапише його моди й налаштування.
+Create a server on the My servers page first.	Спочатку створіть сервер на сторінці «Мої сервери».
+Plugins run on Paper servers. Create a server with the Paper loader on the My servers page and the plugin catalog appears here.	Плагіни працюють на серверах Paper. Створіть сервер з ядром Paper на сторінці «Мої сервери» — і тут з'явиться каталог плагінів.
+This is a Paper server: it runs plugins, not mods. Open the Plugins page.	Це сервер Paper: на ньому працюють плагіни, а не моди. Відкрийте сторінку «Плагіни».
+Players install OptiFine into their own game (version 	OptiFine гравці встановлюють самі у свою гру (версія 
+); the server doesn't need it. Download page: optifine.net/downloads	), на сервер він не потрібен. Сторінка завантаження: optifine.net/downloads
+Vanilla doesn't load mods. For mods, create a Fabric, Forge or NeoForge server.	Vanilla не завантажує моди. Для модів створіть сервер Fabric, Forge або NeoForge.
+Loading...	Завантаження...
+Nothing found for 	Нічого не знайдено для 
+Found: 	Знайдено: 
+No plugins yet.	Плагінів поки немає.
+No mods yet.	Модів поки немає.
+Installed: 	Установлено: 	Встановлено: 
+Installed: 	Установлен: 	Встановлено: 
+Pick a project in the list	Виберіть проєкт у списку
+Author: 	Автор: 
+Downloads: 	Завантажень: 
+Followers: 	Підписників: 
+Updated: 	Оновлено: 
+Version: …	Версія: …
+Version: 	Версія: 
+No build for 	Немає збірки для 
+Plugin	Плагін
+Mod	Мод
+Delete 	Видалити 
+Deleted. Restart the server.	Видалено. Перезапустіть сервер.
+Delete failed: 	Помилка видалення: 
+Downloading...	Завантаження...
+Installed 	Встановлено 
+ — restart the server to load it.	 — перезапустіть сервер, щоб він завантажився.
+Advanced settings — 	Розширені налаштування — 
+The server is running: changes apply after a restart. 	Сервер працює: зміни застосуються після перезапуску. 
+Changes apply on the next server start. 	Зміни застосуються під час наступного запуску сервера. 
+Only the changed lines are rewritten in the file; everything else stays as it was.	У файлі перезаписуються лише змінені рядки, решта лишається як була.
+Open in Notepad	Відкрити в Блокноті
+server.properties appears after the first server start — only the main settings are available for now.	Файл server.properties з'явиться після першого запуску сервера — поки доступні лише основні параметри.
+On	Увімкнено
+ bl.	 бл.
+ ch.	 ч.
+ min	 хв
+This needs a whole number: 	Тут потрібне ціле число: 
+Could not save: 	Не вдалося зберегти: 
+Java is still missing after the download — the server was not started.	Java не знайшлася й після завантаження — сервер не запущено.
+ not found, downloading it.	 не знайдено, довантажую.
+Downloading Java...	Завантаження Java...
+Port 	Порт 
+ is already used by server “	 вже зайнятий сервером «
+”.	».
+ is already in use — most likely a server is running in another program or window.	 вже зайнятий — найімовірніше, сервер запущено в іншій програмі чи вікні.
+ The server was not started.	 Сервер не запущено.
+Change the port of “	Змінити порт сервера «
+” to 	» на 
+ and start it?\nFriends will then need the address with this port.	 і запустити його?\nДрузям тоді знадобиться адреса з цим портом.
+Could not change the port: 	Не вдалося змінити порт: 
+The server port is now 	Порт сервера змінено на 
+Running servers are given {0} GB of the computer's {1} GB of memory — it may slow down. Server memory is set on the Settings page.	Запущеним серверам виділено {0} ГБ з {1} ГБ пам'яті комп'ютера — він може почати гальмувати. Пам'ять сервера змінюється в «Налаштуваннях».
+Could not start the server: 	Не вдалося запустити сервер: 
+Starting server “	Запуск сервера «
+” (memory up to 	» (пам'ять до 
+ GB)...	 ГБ)...
+The server is already stopping. Kill it?\nUnsaved world changes from the last few minutes may be lost.	Сервер уже зупиняється. Завершити його примусово?\nНезбережені зміни світу за останні хвилини можуть зникнути.
+Stopping the server...	Зупинка сервера...
+Server stopped.	Сервер зупинено.
+The server exited with an error (code 	Сервер завершився з помилкою (код 
+). The reason is usually in the lines above.	). Причина зазвичай видна в рядках вище.
+The server crashes too often (3 times in 10 minutes) — auto-restart is paused until you start it manually.	Сервер падає надто часто (3 рази за 10 хвилин) — автоперезапуск вимкнено до ручного запуску.
+The server crashed — restarting in 5 seconds...	Сервер упав — перезапускаю через 5 секунд...
+Could not send the command: 	Не вдалося надіслати команду: 
+Up: 	Запущено: 
+{0} h {1} min	{0} год {1} хв
+{0} min {1} s	{0} хв {1} с
+The server did not confirm the save — copying the world as is.	Сервер не підтвердив збереження світу — копіюю як є.
+The server is starting or stopping right now — wait a moment.	Сервер зараз запускається або зупиняється — зачекайте трохи.
+There's no world yet: it appears after the first server start.	Світу ще немає: він з'явиться після першого запуску сервера.
+Auto backup: copying the world...	Автобекап: копіюю світ...
+Backing up the world...	Створюю резервну копію світу...
+Backup ready: 	Резервна копія готова: 
+ (busy files skipped: 	 (пропущено зайнятих файлів: 
+Backup failed: 	Резервну копію не створено: 
+Server restart in {0} min.	Перезапуск сервера через {0} хв.
+Server restart in {0} s.	Перезапуск сервера через {0} с.
+Scheduled server restart.	Плановий перезапуск сервера за розкладом.
+Schedule saved: 	Розклад збережено: 
+auto start	автозапуск
+restart after a crash	перезапуск після падіння
+Restart after a crash	Перезапускати після падіння
+backup every {0} h (keep {1})	бекап кожні {0} год (зберігати {1})
+restart at 	перезапуск о 
+command every {0} min	команда кожні {0} хв
+everything is off	усе вимкнено
+Schedule — 	Розклад — 
+Tasks run while the program is open. Several servers can run at once — each has its own schedule.	Завдання виконуються, поки відкрита програма. Кілька серверів можуть працювати одночасно — у кожного свій розклад.
+Start together with the program	Запускати разом із програмою
+The server starts by itself as soon as you open SM Host.	Сервер увімкнеться сам, щойно ви відкриєте SM Host.
+After 5 seconds. If it crashes 3 times in 10 minutes, it stops trying and waits for you.	Через 5 секунд. Якщо впав 3 рази за 10 хвилин — більше не пробує і чекає на вас.
+Auto backup of the world	Автобекап світу
+Made on the fly without kicking players. Old auto backups are deleted automatically.	Копія робиться на льоту, гравців не викидає. Старі автокопії видаляються самі.
+Every	Кожні
+ h	 год
+Keep	Зберігати
+	 шт.
+Restart every day at	Перезапуск щодня о
+Players are warned in chat 5 minutes, 1 minute and 10 seconds before.	Гравців попередять у чаті за 5 хвилин, за хвилину і за 10 секунд.
+Timed command	Команда за таймером
+For example, a chat reminder: say Join our Discord!	Наприклад, нагадування в чат: say Заходьте в наш Discord!
+Restart time must look like HH:MM, for example 04:00.	Час перезапуску — у вигляді ГГ:ХХ, наприклад 04:00.
+Enter the command to send.	Впишіть команду, яку потрібно надсилати.
+Nether	Незер
+Overworld	Денний світ
+Deep Dark	Темні глибини
+Purple night	Фіолетова ніч
+Copy selection	Копіювати виділене
+Copy all	Копіювати все
+No players	Гравців немає
+One-click Minecraft server	Сервер Minecraft в один клік
+Loading servers…	Завантаження серверів…
+Preparing the interface…	Підготовка інтерфейсу…
+Almost ready…	Майже готово…
+Server description (MOTD)	Опис сервера (MOTD)
+Hardcore (one life)	Хардкор (одне життя)
+PvP — players can hurt each other	PvP — гравці атакують одне одного
+Force game mode on join	Примусовий режим гри під час входу
+Allow flight (needed by some mods)	Дозволити політ (потрібно деяким модам)
+Command blocks	Командні блоки
+Spawn protection	Захист спавну
+World seed (for a new world)	Сід світу (для нового світу)
+Generate structures	Генерувати споруди
+Allow the Nether	Дозволити Незер
+Monsters	Монстри
+Animals	Тварини
+Villagers	Жителі
+View distance	Дальність промальовування
+Simulation distance	Дальність симуляції
+Entity visibility range	Дальність видимості сутностей
+World radius, blocks	Радіус світу, блоків
+Synchronous chunk writes (safer, slower)	Синхронний запис чанків (надійніше, повільніше)
+Tick watchdog, ms (-1 = off)	Сторожовий таймер тіку, мс (-1 — вимк.)
+Licensed accounts only	Лише ліцензійні акаунти
+Whitelist	Білий список
+Kick players not on the whitelist	Виганяти тих, кого немає в білому списку
+Require signed chat	Вимагати підписаний чат
+Operator permission level	Рівень прав операторів
+Function permission level	Рівень прав функцій
+Idle kick (0 = off)	Кік за бездіяльність (0 — вимк.)
+Hide players in the server list	Приховувати гравців у списку серверів
+Block proxy and VPN connections	Заборонити вхід через проксі та VPN
+Show console commands to operators	Показувати операторам команди консолі
+Log player IPs	Записувати IP гравців у журнал
+Bind IP (empty = all)	IP для прив'язки (порожньо — усі)
+Respond to server list pings	Відповідати на запити списку серверів
+Query protocol	Протокол Query
+Query port	Порт Query
+RCON remote console	Віддалена консоль RCON
+RCON port	Порт RCON
+RCON password	Пароль RCON
+Resource pack URL	Посилання на ресурс-пак
+Require the resource pack	Обов'язковий ресурс-пак
+Resource pack prompt	Текст запиту ресурс-паку
+Network compression threshold, bytes	Поріг стиснення мережі, байт
+Packet rate limit (0 = off)	Ліміт пакетів (0 — вимк.)
+General	Основне
+World	Світ
+Players and access	Гравці й доступ
+Network	Мережа
+Other	Інше
+Essential commands and features: /spawn, /home, /warp.	Базові команди та функції для сервера: /spawn, /home, /warp.
+Advanced permission management.	Розширене керування правами гравців.
+Placeholders for other plugins.	Плейсхолдери для інших плагінів.
+A powerful in-game world editor.	Потужний інструмент для редагування світу.
+Lets newer Minecraft clients join.	Пускає на сервер гравців з новішими версіями Minecraft.
+Modern rendering and performance optimization.	Сучасна оптимізація рендерингу і продуктивності.
+Server logic optimization without gameplay changes.	Оптимізація серверної логіки без зміни гри.
+Contraptions, belts and automation.	Механізми, конвеєри й автоматизація.
+Vanilla-style cooking and farming.	Кулінарія і фермерство в стилі ванілли.
+Teleport stones across the world.	Камені телепортації між точками світу.
+Normal	Обычный	Звичайний
+World type (for a new world)	Тип світу (для нового світу)
+Flat	Плаский
+Large biomes	Великі біоми
+Amplified	Розширений
+Single biome	Один біом
