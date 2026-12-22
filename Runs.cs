@@ -44,6 +44,7 @@ namespace McPanel
         // schedule
         public DateTime NextBackup = DateTime.MaxValue, NextCommand = DateTime.MaxValue, NextRestart = DateTime.MaxValue;
         public int RestartWarned;
+        public bool RestartWaits;   // the daily restart is due but waits for a backup to finish
         public bool SavingForBackup, BackupAuto;
         public DateTime SaveDeadline;
 
@@ -53,6 +54,7 @@ namespace McPanel
     // World backups: the main folder and the separate Paper/Bukkit dimensions (world_nether, world_the_end).
     static class WorldBackup
     {
+        public static volatile bool Cancel;   // the program is closing: stop copying and delete the unfinished zip
         public static List<string> Folders(ServerInfo s)
         {
             string level = s.ReadProp("level-name", "world");
@@ -79,6 +81,7 @@ namespace McPanel
                         string dir = Path.Combine(root, folder);
                         foreach (string f in Directory.GetFiles(dir, "*", SearchOption.AllDirectories))
                         {
+                            if (Cancel) throw new OperationCanceledException();
                             if (string.Equals(Path.GetFileName(f), "session.lock", StringComparison.OrdinalIgnoreCase)) continue;
                             string entry = folder + "/" + f.Substring(dir.Length + 1).Replace('\\', '/');
                             try
@@ -127,6 +130,8 @@ namespace McPanel
         readonly List<LogEntry> generalLog = new List<LogEntry>();   // messages while there are no servers yet
         readonly Dictionary<ServerInfo, List<DateTime>> crashes = new Dictionary<ServerInfo, List<DateTime>>();
         readonly HashSet<ServerInfo> backingUp = new HashSet<ServerInfo>();
+        readonly HashSet<ServerInfo> startAfterBackup = new HashSet<ServerInfo>();   // restarts that wait for the backup to finish
+        readonly HashSet<ServerInfo> worldBusy = new HashSet<ServerInfo>();          // the world is being restored or deleted — the server must not start
         static readonly List<double> NoTps = new List<double>();
         static readonly object JavaLock = new object();
 
@@ -236,6 +241,18 @@ namespace McPanel
         void StartServer(ServerInfo s, bool quiet, bool javaTried)
         {
             if (s == null || RunOf(s) != null) return;
+            if (worldBusy.Contains(s))
+            {
+                if (quiet) LogTo(s, L.T("Автозапуск отменён: файлы сервера сейчас меняются. Запустите его вручную, когда всё закончится.", "Automatic start cancelled: the server's files are being changed right now. Start it manually when that is done."), ConsoleWarn);
+                else Warn(L.T("С файлами этого сервера уже идёт операция — дождитесь её окончания.", "This server's files are already being changed — wait for that to finish."));
+                return;
+            }
+            if (backingUp.Contains(s))
+            {
+                if (!quiet) Warn(L.T("Сейчас делается резервная копия мира — дождитесь её окончания.", "A world backup is in progress — wait for it to finish."));
+                else if (startAfterBackup.Add(s)) LogTo(s, L.T("Сервер запустится, когда закончится резервное копирование мира.", "The server will start when the world backup is finished."), ConsolePanel);
+                return;
+            }
             if (s == current) SaveConfig();
 
             string java = Installer.FindJava(s.Dir, s.JavaMajor);
@@ -454,7 +471,7 @@ namespace McPanel
 
             if (closeAfterExit)
             {
-                if (runs.Count == 0) Close();
+                CloseWhenIdle();
                 return;
             }
             if (r.RestartPending)
@@ -718,16 +735,29 @@ namespace McPanel
             }
             UpdatePlayersHeader();
             ShowStats();
+            CloseWhenIdle();
         }
 
         // ---------- backups ----------
+
+        // Shows why the files of server s can't be changed right now; false — they can.
+        bool WarnIfBusy(ServerInfo s, string running)
+        {
+            string why = RunOf(s) != null ? running
+                : backingUp.Contains(s) ? L.T("Сейчас делается резервная копия мира — дождитесь её окончания.", "A world backup is in progress — wait for it to finish.")
+                : worldBusy.Contains(s) ? L.T("С файлами этого сервера уже идёт операция — дождитесь её окончания.", "This server's files are already being changed — wait for that to finish.")
+                : null;
+            if (why == null) return false;
+            Warn(why);
+            return true;
+        }
 
         void BackupWorld() { StartBackup(current, false); }
 
         // World backup. On a running server autosave is turned off first and the world is flushed to disk.
         void StartBackup(ServerInfo s, bool auto)
         {
-            if (s == null || backingUp.Contains(s)) return;
+            if (s == null || backingUp.Contains(s) || worldBusy.Contains(s)) return;
             ServerRun r = RunOf(s);
             if (r != null && r.State != State.Running)
             {
@@ -766,7 +796,7 @@ namespace McPanel
                 try
                 {
                     skipped = WorldBackup.Zip(s.Dir, folders, zip);
-                    if (auto) WorldBackup.Prune(backups, keep);
+                    if (auto && skipped == 0) WorldBackup.Prune(backups, keep);   // an incomplete copy must not push out complete ones
                 }
                 catch (Exception ex) { error = ex.Message; }
                 Ui(delegate
@@ -782,6 +812,8 @@ namespace McPanel
                         backupButton.Enabled = state == State.Stopped || state == State.Running;
                         RefreshBackups();
                     }
+                    if (startAfterBackup.Remove(s) && !closeAfterExit && Registry.Servers.Contains(s)) StartServer(s, true);
+                    CloseWhenIdle();
                 });
             });
         }
@@ -877,6 +909,14 @@ namespace McPanel
                     : string.Format(L.T("Перезапуск сервера через {0} с.", "Server restart in {0} s."), sec)));
             }
             if (left > 0) return;
+            if (backingUp.Contains(s))
+            {
+                // the restart stays due and happens on the first tick after the backup
+                if (!r.RestartWaits) LogTo(s, L.T("Плановый перезапуск ждёт, пока закончится резервное копирование мира.", "The scheduled restart is waiting for the world backup to finish."), ConsolePanel);
+                r.RestartWaits = true;
+                return;
+            }
+            r.RestartWaits = false;
             r.NextRestart = DateTime.MaxValue;
             LogTo(s, L.T("Плановый перезапуск сервера по расписанию.", "Scheduled server restart."), ConsolePanel);
             r.RestartPending = true;

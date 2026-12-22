@@ -398,7 +398,7 @@ namespace McPanel
                     break;
                 default:
                     NeonTextBox box = new NeonTextBox();
-                    box.Text = v;
+                    box.Text = d.Key == "motd" ? ServerInfo.MotdToField(v) : v;
                     box.Bounds = new Rectangle(cx, y + S(3), d.Kind == 'n' ? S(160) : cw, S(36));
                     editor = box;
                     break;
@@ -414,7 +414,7 @@ namespace McPanel
             if (c is NeonCheck) return ((NeonCheck)c).Checked ? "true" : "false";
             if (c is NeonSlider) return ((NeonSlider)c).Value.ToString();
             if (c is NeonCombo) return enumValues[key][Math.Max(0, ((NeonCombo)c).SelectedIndex)];
-            return c.Text.Trim();
+            return key == "motd" ? ServerInfo.MotdFromField(c.Text.Trim()) : c.Text.Trim();
         }
 
         void Save()

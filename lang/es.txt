@@ -539,3 +539,12 @@ Large biomes	Grandes biomas
 Amplified	Amplificado
 Single biome	Un solo bioma
 [12:09:30] [Server thread/INFO]: <SkorpiS> hi everyone!	[12:09:30] [Server thread/INFO]: <SkorpiS> ¡hola a todos!
+Automatic start cancelled: the server's files are being changed right now. Start it manually when that is done.	Inicio automático cancelado: los archivos del servidor se están modificando ahora. Inícialo manualmente cuando termine.
+This server's files are already being changed — wait for that to finish.	Los archivos de este servidor ya se están modificando: espera a que termine.
+The server will start when the world backup is finished.	El servidor se iniciará cuando termine la copia de seguridad del mundo.
+The scheduled restart is waiting for the world backup to finish.	El reinicio programado espera a que termine la copia de seguridad del mundo.
+the world was not restored and the current one is untouched: it could not be backed up, busy files: {0}. Close the programs that use them and try again.	el mundo no se restauró y el actual no se ha tocado: no se pudo guardar una copia de él, archivos ocupados: {0}. Cierra los programas que los usan e inténtalo de nuevo.
+The program will close when the world backup is finished.	El programa se cerrará cuando termine la copia de seguridad del mundo.
+A world backup is in progress. Close the program when it is finished?	Se está haciendo una copia de seguridad del mundo. ¿Cerrar el programa cuando termine?
+The world backup is not finished yet. Abort it and close the program?\nThe unfinished copy will not be kept.	La copia de seguridad del mundo aún no ha terminado. ¿Cancelarla y cerrar el programa?\nLa copia incompleta no se conservará.
+Files with an unsafe path in the archive skipped: {0}	Archivos del ZIP omitidos por tener una ruta no segura: {0}

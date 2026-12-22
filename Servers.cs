@@ -177,7 +177,12 @@ namespace McPanel
                         continue;
                     }
                 }
-                if (v[i] == '\\' && i + 1 < v.Length) { sb.Append(v[i + 1]); i++; continue; }
+                if (v[i] == '\\' && i + 1 < v.Length)
+                {
+                    char n = v[++i];
+                    sb.Append(n == 'n' ? '\n' : n == 'r' ? '\r' : n == 't' ? '\t' : n == 'f' ? '\f' : n);
+                    continue;
+                }
                 sb.Append(v[i]);
             }
             return sb.ToString();
@@ -191,7 +196,39 @@ namespace McPanel
             {
                 if (c > 127) sb.Append("\\u").Append(((int)c).ToString("x4"));
                 else if (c == '\\') sb.Append("\\\\");
+                else if (c == '\n') sb.Append("\\n");
+                else if (c == '\r') sb.Append("\\r");
+                else if (c == '\t') sb.Append("\\t");
+                else if (c == '\f') sb.Append("\\f");
                 else sb.Append(c);
+            }
+            return sb.ToString();
+        }
+
+        // The MOTD can have two lines but is edited in a one-line field, where the line break is shown as \n.
+        // A real backslash is doubled only where it would otherwise be read as part of such a pair.
+        public static string MotdToField(string v)
+        {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < v.Length; i++)
+            {
+                char next = i + 1 < v.Length ? v[i + 1] : ' ';
+                if (v[i] == '\n') sb.Append("\\n");
+                else if (v[i] == '\\' && (next == 'n' || next == '\\' || next == '\n')) sb.Append("\\\\");
+                else sb.Append(v[i]);
+            }
+            return sb.ToString();
+        }
+
+        public static string MotdFromField(string v)
+        {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < v.Length; i++)
+            {
+                char next = v[i] == '\\' && i + 1 < v.Length ? v[i + 1] : ' ';
+                if (next == 'n') { sb.Append('\n'); i++; }
+                else if (next == '\\') { sb.Append('\\'); i++; }
+                else sb.Append(v[i]);
             }
             return sb.ToString();
         }
@@ -224,6 +261,8 @@ namespace McPanel
     {
         public static readonly List<ServerInfo> Servers = new List<ServerInfo>();
         public static string ActiveDir;
+        // Servers from servers.ini on a drive that is not connected now: not shown, but kept in the file.
+        static readonly List<string> offline = new List<string>();
 
         static string Folder
         {
@@ -235,15 +274,16 @@ namespace McPanel
         public static void Load(string exeDir)
         {
             Servers.Clear();
+            offline.Clear();
             ActiveDir = null;
-            List<string> dirs = new List<string>();
+            List<string> dirs = new List<string>(), listed = new List<string>();
             dirs.Add(exeDir);   // the program sits right in a server folder
             try
             {
                 if (File.Exists(FilePath))
                     foreach (string line in File.ReadAllLines(FilePath, Encoding.UTF8))
                     {
-                        if (line.StartsWith("server=")) dirs.Add(line.Substring(7).Trim());
+                        if (line.StartsWith("server=")) { dirs.Add(line.Substring(7).Trim()); listed.Add(line.Substring(7).Trim()); }
                         else if (line.StartsWith("active=")) ActiveDir = line.Substring(7).Trim();
                     }
                 string old = Path.Combine(Folder, "location.txt");   // format of the previous version
@@ -255,8 +295,20 @@ namespace McPanel
                 if (Find(d) != null) continue;
                 ServerInfo s = ServerInfo.Load(d);
                 if (s != null) Servers.Add(s);
+                else if (listed.Contains(d) && !offline.Contains(d) && DriveMissing(d)) offline.Add(d);
             }
             if (Find(ActiveDir) == null) ActiveDir = Servers.Count > 0 ? Servers[0].Dir : null;
+        }
+
+        // The whole drive or network share is unavailable. If the drive is there but the folder is not, the user deleted the server.
+        static bool DriveMissing(string dir)
+        {
+            try
+            {
+                string root = Path.GetPathRoot(dir);
+                return !string.IsNullOrEmpty(root) && !Directory.Exists(root);
+            }
+            catch { return false; }
         }
 
         public static ServerInfo Find(string dir)
@@ -273,8 +325,11 @@ namespace McPanel
             try
             {
                 Directory.CreateDirectory(Folder);
+                // the drive was connected again and a server was created in the same folder: it is an ordinary server now
+                offline.RemoveAll(delegate(string d) { return Find(d) != null; });
                 List<string> lines = new List<string>();
                 foreach (ServerInfo s in Servers) lines.Add("server=" + s.Dir);
+                foreach (string d in offline) lines.Add("server=" + d);
                 if (ActiveDir != null) lines.Add("active=" + ActiveDir);
                 File.WriteAllLines(FilePath, lines.ToArray(), new UTF8Encoding(false));
             }

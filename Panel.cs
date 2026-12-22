@@ -1017,14 +1017,12 @@ namespace McPanel
         void RecreateWorld()
         {
             if (proc != null || current == null) return;
-            if (backingUp.Contains(current))
-            {
-                Warn(L.T("Сейчас делается резервная копия мира — дождитесь её окончания.", "A world backup is in progress — wait for it to finish."));
-                return;
-            }
-            string levelName = current.ReadProp("level-name", "world");
+            ServerInfo s = current;
+            string stopFirst = L.T("Сначала остановите сервер.", "Stop the server first.");
+            if (WarnIfBusy(s, stopFirst)) return;
+            string levelName = s.ReadProp("level-name", "world");
             // on Paper the Nether and the End are separate folders — they must be recreated too, or they stay from the old world
-            List<string> folders = WorldBackup.Folders(current);
+            List<string> folders = WorldBackup.Folders(s);
             if (folders.Count == 0)
             {
                 Warn(L.T("Мир ещё не создавался (папка «", "The world hasn't been created yet (folder “") + levelName + L.T("» не найдена).", "” not found)."));
@@ -1034,14 +1032,18 @@ namespace McPanel
                 L.T("Удалить мир (", "Delete the world (") + string.Join(", ", folders.ToArray()) + L.T(") и создать новый при следующем запуске?\n\nПапки уйдут в Корзину — оттуда их можно восстановить, пока Корзину не очистили.", ") and generate a new one on the next start?\n\nThe folders go to the Recycle Bin and can be restored from there until it is emptied."),
                 AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
             if (r != DialogResult.Yes) return;
+            // while the question was open, a restart after a crash could have started the server
+            if (WarnIfBusy(s, stopFirst)) return;
+            worldBusy.Add(s);   // deleting shows system windows, and timers keep running meanwhile
             try
             {
                 foreach (string f in folders)
-                    Microsoft.VisualBasic.FileIO.FileSystem.DeleteDirectory(Path.Combine(current.Dir, f),
+                    Microsoft.VisualBasic.FileIO.FileSystem.DeleteDirectory(Path.Combine(s.Dir, f),
                         Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs, Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);
                 Log(L.T("Мир «", "World “") + levelName + L.T("» удалён (в Корзину). При следующем запуске сервер сгенерирует новый.", "” deleted (to the Recycle Bin). The server will generate a new one on the next start."), ConsolePanel);
             }
             catch (Exception ex) { Warn(L.T("Не удалось удалить папку мира: ", "Could not delete the world folder: ") + ex.Message); }
+            finally { worldBusy.Remove(s); }
         }
 
         void PlayBell()
@@ -1110,7 +1112,7 @@ namespace McPanel
         void ChangeLanguage(string code)
         {
             L.Set("lang", code);
-            if (runs.Count == 0 && state != State.Installing)
+            if (runs.Count == 0 && state != State.Installing && backingUp.Count == 0)
             {
                 try { Process.Start(Application.ExecutablePath, "--wait-mutex"); }
                 catch (Exception ex)
@@ -1248,7 +1250,7 @@ namespace McPanel
             fadeTimer.Start();
         }
 
-        // Stops every server; the window closes when the last one has stopped (OnServerExited).
+        // Stops every server; the window closes when the last one has stopped and world backups are finished (CloseWhenIdle).
         void StopAllAndClose()
         {
             closeAfterExit = true;
@@ -1257,11 +1259,25 @@ namespace McPanel
                 run.RestartPending = false;
                 StopRun(run);
             }
+            if (backingUp.Count > 0) Log(L.T("Программа закроется, когда будет готова копия мира.", "The program will close when the world backup is finished."), ConsolePanel);
+        }
+
+        // Closes the window once nothing holds it any more. While a dialog is open the window is disabled:
+        // then it closes on a later tick of infoTimer.
+        void CloseWhenIdle()
+        {
+            if (closeAfterExit && !fadingClose && runs.Count == 0 && backingUp.Count == 0 && CanFocus) Close();
         }
 
         void OnFormClosing(object sender, FormClosingEventArgs e)
         {
             if (fadingClose) return;   // the animation is done — allow closing
+            if (e.CloseReason != CloseReason.WindowsShutDown)
+                foreach (Form f in OwnedForms)
+                {
+                    ImportPackDialog import = f as ImportPackDialog;
+                    if (import != null && import.Importing) { e.Cancel = true; return; }
+                }
             SaveConfig();
             if (state == State.Installing && e.CloseReason != CloseReason.WindowsShutDown)
             {
@@ -1274,11 +1290,13 @@ namespace McPanel
                         : L.T("Идёт установка. Прервать её и закрыть программу?", "Installation is in progress. Abort it and close the program?");
                     DialogResult q = MessageBox.Show(this, ask, AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
                     if (q != DialogResult.Yes) { e.Cancel = true; return; }
-                    if (runs.Count == 0) return;
+                    if (runs.Count == 0 && backingUp.Count == 0) return;
                     StopAllAndClose();
+                    e.Cancel = runs.Count > 0 || backingUp.Count > 0;
+                    return;
                 }
-                e.Cancel = runs.Count > 0;
-                return;
+                if (runs.Count > 0) { e.Cancel = true; return; }
+                if (backingUp.Count == 0) return;
             }
 
             if (runs.Count > 0 && e.CloseReason != CloseReason.WindowsShutDown)
@@ -1306,6 +1324,32 @@ namespace McPanel
                 if (r != DialogResult.Yes) return;
                 StopAllAndClose();
                 return;
+            }
+
+            if (backingUp.Count > 0 && e.CloseReason != CloseReason.WindowsShutDown)
+            {
+                if (!closeAfterExit)
+                {
+                    DialogResult q = MessageBox.Show(this,
+                        L.T("Сейчас копируется мир. Закрыть программу, когда копия будет готова?", "A world backup is in progress. Close the program when it is finished?"),
+                        AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (q != DialogResult.Yes) { e.Cancel = true; return; }
+                    if (backingUp.Count > 0)   // it could have finished while the question was open
+                    {
+                        StopAllAndClose();
+                        e.Cancel = true;
+                        return;
+                    }
+                }
+                else
+                {
+                    // closing again while the backup is still being made
+                    DialogResult q = MessageBox.Show(this,
+                        L.T("Копия мира ещё не готова. Прервать копирование и закрыть программу?\nНезаконченная копия не сохранится.", "The world backup is not finished yet. Abort it and close the program?\nThe unfinished copy will not be kept."),
+                        AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+                    if (q != DialogResult.Yes) { e.Cancel = true; return; }
+                    WorldBackup.Cancel = true;
+                }
             }
 
             if (e.CloseReason == CloseReason.WindowsShutDown)
@@ -1563,6 +1607,7 @@ namespace McPanel
         readonly ConsoleView log;
         readonly GlowLabel statusLabel;
         bool importing;
+        public bool Importing { get { return importing; } }
 
         static readonly Color LogOk = Color.FromArgb(100, 220, 130);
         static readonly Color LogErr = Color.FromArgb(255, 120, 130);
@@ -1643,6 +1688,32 @@ namespace McPanel
 
         protected override void OnPaintBackground(PaintEventArgs e) { e.Graphics.Clear(BackColor); }
 
+        // The import writes into the server folder, so the window stays open until it is finished.
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (importing && (e.CloseReason == CloseReason.UserClosing || e.CloseReason == CloseReason.None))
+            {
+                e.Cancel = true;
+                System.Media.SystemSounds.Beep.Play();
+            }
+            base.OnFormClosing(e);
+        }
+
+        // From the import thread to the window; if the window is gone, there is nothing to update.
+        void Post(Action action)
+        {
+            try { BeginInvoke(action); } catch (InvalidOperationException) { }
+        }
+
+        void ImportEnded(string status)
+        {
+            importing = false;
+            importButton.Enabled = true;
+            browseButton.Enabled = true;
+            closeButton.Enabled = true;
+            statusLabel.Text = status;
+        }
+
         static GlowLabel CaptionLbl(string text, int x, int y)
         {
             GlowLabel l = new GlowLabel();
@@ -1665,102 +1736,86 @@ namespace McPanel
             importing = true;
             importButton.Enabled = false;
             browseButton.Enabled = false;
+            closeButton.Enabled = false;
             log.Clear();
 
             string modsDir = Path.Combine(server.Dir, "mods");
             string serverDir = server.Dir;
             string cfKey = keyBox.Text.Trim();
-            ConsoleView logRef = log;
-            Action<string, Color> append = null;
-            append = delegate(string text, Color color)
+            Action<string, Color> append = delegate(string text, Color color)
             {
-                ConsoleView lv = logRef;
-                BeginInvoke(new Action(delegate() { lv.AppendLine(text, color); }));
+                Post(delegate { log.AppendLine(text, color); });
             };
+            Action<string> note = delegate(string text) { append(text, LogErr); };
 
             Thread t = new Thread(delegate()
             {
-                if (isUrl)
+                // an exception that leaves the thread would end the whole program
+                try { Import(input, isUrl, modsDir, serverDir, cfKey, append, note); }
+                catch (Exception ex)
                 {
-                    int ok = 0, fail = 0;
-                    try
-                    {
-                        Installer.ImportFromShareLink(input, modsDir, serverDir, cfKey,
-                            server.McVersion, server.Loader.ToString().ToLowerInvariant(),
-                            delegate(string msg)
-                            {
-                                BeginInvoke(new Action(delegate() { statusLabel.Text = msg; }));
-                            },
-                            delegate(string name, bool success, string detail)
-                            {
-                                if (success) ok++; else fail++;
-                                string line = (success ? "✓ " : "✗ ") + name + (detail.Length > 0 ? " — " + detail : "");
-                                append(line, success ? LogOk : LogErr);
-                                int done = ok + fail;
-                                BeginInvoke(new Action(delegate() { statusLabel.Text = L.T("Загружено: ", "Downloaded: ") + done + "..."; }));
-                            });
-                    }
-                    catch (Exception ex)
-                    {
-                        append(L.T("Ошибка: ", "Error: ") + ex.Message, LogErr);
-                        BeginInvoke(new Action(delegate() { importing = false; importButton.Enabled = true; browseButton.Enabled = true; statusLabel.Text = ""; }));
-                        return;
-                    }
-                    BeginInvoke(new Action(delegate()
-                    {
-                        importing = false;
-                        importButton.Enabled = true;
-                        browseButton.Enabled = true;
-                        statusLabel.Text = L.T("Готово: ", "Done: ") + ok + L.T(" установлено, ", " installed, ") + fail + L.T(" пропущено", " skipped");
-                        if (ok > 0) log.AppendLine(L.T("Перезапустите сервер, чтобы моды загрузились.", "Restart the server to load the mods."), LogInfo);
-                    }));
-                }
-                else
-                {
-                    CfPackMeta meta = null;
-                    try
-                    {
-                        BeginInvoke(new Action(delegate() { statusLabel.Text = L.T("Читаю архив...", "Reading the archive..."); }));
-                        meta = Installer.ParseCfPack(input, serverDir);
-                        append(L.T("Сборка: MC ", "Pack: MC ") + meta.McVersion + L.T(", ядро: ", ", loader: ") + meta.Loader +
-                            L.T(", модов в manifest: ", ", mods in manifest: ") + meta.Mods.Count +
-                            (meta.Slugs.Count > 0 ? L.T(", в modlist.html: ", ", in modlist.html: ") + meta.Slugs.Count : ""), LogInfo);
-                        if (meta.Loader != server.Loader.ToString().ToLowerInvariant())
-                            append(L.T("Внимание: ядро сборки (", "Warning: the pack's loader (") + meta.Loader + L.T(") отличается от ядра сервера (", ") differs from the server's loader (") + server.Loader + ")", LogErr);
-                        if (meta.McVersion != server.McVersion)
-                            append(L.T("Внимание: версия MC в сборке (", "Warning: the pack's MC version (") + meta.McVersion + L.T(") отличается от версии сервера (", ") differs from the server's version (") + server.McVersion + ")", LogErr);
-                    }
-                    catch (Exception ex)
-                    {
-                        append(L.T("Ошибка чтения архива: ", "Could not read the archive: ") + ex.Message, LogErr);
-                        BeginInvoke(new Action(delegate() { importing = false; importButton.Enabled = true; browseButton.Enabled = true; statusLabel.Text = ""; }));
-                        return;
-                    }
-
-                    int ok = 0, fail = 0, total = cfKey.Length > 0 ? meta.Mods.Count : meta.Slugs.Count;
-                    BeginInvoke(new Action(delegate() { statusLabel.Text = L.T("Загружаю 0 из ", "Downloading 0 of ") + total + "..."; }));
-
-                    Installer.ImportCfMods(meta, modsDir, cfKey, delegate(string name, bool success, string detail)
-                    {
-                        if (success) ok++; else fail++;
-                        int done = ok + fail;
-                        string line = (success ? "✓ " : "✗ ") + name + (detail.Length > 0 ? " — " + detail : "");
-                        append(line, success ? LogOk : LogErr);
-                        BeginInvoke(new Action(delegate() { statusLabel.Text = L.T("Загружаю ", "Downloading ") + done + L.T(" из ", " of ") + total + "..."; }));
-                    });
-
-                    BeginInvoke(new Action(delegate()
-                    {
-                        importing = false;
-                        importButton.Enabled = true;
-                        browseButton.Enabled = true;
-                        statusLabel.Text = L.T("Готово: ", "Done: ") + ok + L.T(" установлено, ", " installed, ") + fail + L.T(" пропущено", " skipped");
-                        if (ok > 0) log.AppendLine(L.T("Перезапустите сервер, чтобы моды загрузились.", "Restart the server to load the mods."), LogInfo);
-                    }));
+                    append(L.T("Ошибка: ", "Error: ") + ex.Message, LogErr);
+                    Post(delegate { ImportEnded(""); });
                 }
             });
             t.IsBackground = true;
             t.Start();
+        }
+
+        // Runs in the import thread.
+        void Import(string input, bool isUrl, string modsDir, string serverDir, string cfKey, Action<string, Color> append, Action<string> note)
+        {
+            int ok = 0, fail = 0;
+            if (isUrl)
+            {
+                Installer.ImportFromShareLink(input, modsDir, serverDir, cfKey,
+                    server.McVersion, server.Loader.ToString().ToLowerInvariant(),
+                    delegate(string msg) { Post(delegate { statusLabel.Text = msg; }); },
+                    delegate(string name, bool success, string detail)
+                    {
+                        if (success) ok++; else fail++;
+                        append((success ? "✓ " : "✗ ") + name + (detail.Length > 0 ? " — " + detail : ""), success ? LogOk : LogErr);
+                        int done = ok + fail;
+                        Post(delegate { statusLabel.Text = L.T("Загружено: ", "Downloaded: ") + done + "..."; });
+                    }, note);
+            }
+            else
+            {
+                CfPackMeta meta;
+                Post(delegate { statusLabel.Text = L.T("Читаю архив...", "Reading the archive..."); });
+                try { meta = Installer.ParseCfPack(input, serverDir); }
+                catch (Exception ex)
+                {
+                    append(L.T("Ошибка чтения архива: ", "Could not read the archive: ") + ex.Message, LogErr);
+                    Post(delegate { ImportEnded(""); });
+                    return;
+                }
+                append(L.T("Сборка: MC ", "Pack: MC ") + meta.McVersion + L.T(", ядро: ", ", loader: ") + meta.Loader +
+                    L.T(", модов в manifest: ", ", mods in manifest: ") + meta.Mods.Count +
+                    (meta.Slugs.Count > 0 ? L.T(", в modlist.html: ", ", in modlist.html: ") + meta.Slugs.Count : ""), LogInfo);
+                if (meta.Loader != server.Loader.ToString().ToLowerInvariant())
+                    append(L.T("Внимание: ядро сборки (", "Warning: the pack's loader (") + meta.Loader + L.T(") отличается от ядра сервера (", ") differs from the server's loader (") + server.Loader + ")", LogErr);
+                if (meta.McVersion != server.McVersion)
+                    append(L.T("Внимание: версия MC в сборке (", "Warning: the pack's MC version (") + meta.McVersion + L.T(") отличается от версии сервера (", ") differs from the server's version (") + server.McVersion + ")", LogErr);
+                if (meta.BadPaths > 0) note(Installer.BadPathsNote(meta));
+
+                // without a key ImportCfMods goes over the manifest too, and over modlist.html only if the manifest has no mods
+                int total = cfKey.Length > 0 || meta.Mods.Count > 0 ? meta.Mods.Count : meta.Slugs.Count;
+                Post(delegate { statusLabel.Text = L.T("Загружаю 0 из ", "Downloading 0 of ") + total + "..."; });
+
+                Installer.ImportCfMods(meta, modsDir, cfKey, delegate(string name, bool success, string detail)
+                {
+                    if (success) ok++; else fail++;
+                    int done = ok + fail;
+                    append((success ? "✓ " : "✗ ") + name + (detail.Length > 0 ? " — " + detail : ""), success ? LogOk : LogErr);
+                    Post(delegate { statusLabel.Text = L.T("Загружаю ", "Downloading ") + done + L.T(" из ", " of ") + total + "..."; });
+                }, note);
+            }
+            Post(delegate
+            {
+                ImportEnded(L.T("Готово: ", "Done: ") + ok + L.T(" установлено, ", " installed, ") + fail + L.T(" пропущено", " skipped"));
+                if (ok > 0) log.AppendLine(L.T("Перезапустите сервер, чтобы моды загрузились.", "Restart the server to load the mods."), LogInfo);
+            });
         }
     }
 

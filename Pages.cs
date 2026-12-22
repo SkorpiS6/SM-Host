@@ -772,17 +772,9 @@ namespace McPanel
 
         void DeleteServer(ServerInfo s)
         {
-            if (RunOf(s) != null)
-            {
-                Warn(L.T("Сначала остановите сервер «", "Stop server “") + s.Name + L.T("».", "” first."));
-                return;
-            }
-            if (state == State.Installing) return;
-            if (backingUp.Contains(s))
-            {
-                Warn(L.T("Сейчас делается резервная копия мира — дождитесь её окончания.", "A world backup is in progress — wait for it to finish."));
-                return;
-            }
+            string stopFirst = L.T("Сначала остановите сервер «", "Stop server “") + s.Name + L.T("».", "” first.");
+            if (state == State.Installing && RunOf(s) == null) return;
+            if (WarnIfBusy(s, stopFirst)) return;
             if (string.Equals(s.Dir.TrimEnd('\\'), exeDir, StringComparison.OrdinalIgnoreCase))
             {
                 Warn(L.T("Этот сервер лежит в папке самой программы, поэтому удалить его отсюда нельзя. Закройте программу и удалите папку вручную.",
@@ -794,6 +786,9 @@ namespace McPanel
                 L.T(" будет перемещена в Корзину — оттуда её можно восстановить.", " will be moved to the Recycle Bin, where it can be restored."),
                 AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
             if (r != DialogResult.Yes) return;
+            // while the question was open, a restart after a crash could have started the server
+            if (WarnIfBusy(s, stopFirst) || state == State.Installing) return;
+            worldBusy.Add(s);
             string dir = s.Dir;
             Background(L.T("Удаление сервера...", "Deleting the server..."),
                 delegate
@@ -803,6 +798,7 @@ namespace McPanel
                 },
                 delegate
                 {
+                    worldBusy.Remove(s);
                     Registry.Servers.Remove(s);
                     logs.Remove(s);
                     crashes.Remove(s);
@@ -827,7 +823,7 @@ namespace McPanel
                     }
                     Log(L.T("Сервер «", "Server “") + s.Name + L.T("» удалён (папка в Корзине).", "” deleted (folder is in the Recycle Bin)."), ConsolePanel);
                 },
-                null);
+                delegate { worldBusy.Remove(s); });
         }
 
         void OpenServerFile(int k)
@@ -897,30 +893,35 @@ namespace McPanel
 
         void RestoreBackup(string zip)
         {
-            if (proc != null)
-            {
-                Warn(L.T("Сначала остановите сервер.", "Stop the server first."));
-                return;
-            }
-            if (backingUp.Contains(current))
-            {
-                Warn(L.T("Сейчас делается резервная копия мира — дождитесь её окончания.", "A world backup is in progress — wait for it to finish."));
-                return;
-            }
             ServerInfo s = current;
+            string stopFirst = L.T("Сначала остановите сервер.", "Stop the server first.");
+            if (WarnIfBusy(s, stopFirst)) return;
             string level = s.ReadProp("level-name", "world"), worldDir = Path.Combine(s.Dir, level);
             DialogResult r = MessageBox.Show(this,
                 L.T("Восстановить мир из копии ", "Restore the world from ") + Path.GetFileName(zip) + "?\n\n" +
                 L.T("Текущий мир перед заменой сам сохранится отдельной копией.", "The current world is saved as a separate backup before it is replaced."),
                 AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (r != DialogResult.Yes) return;
+            // while the question was open, a restart after a crash could have started the server
+            if (WarnIfBusy(s, stopFirst)) return;
+            worldBusy.Add(s);
             Background(L.T("Восстановление мира...", "Restoring the world..."),
                 delegate
                 {
                     string backups = Path.Combine(s.Dir, "backups");
                     List<string> existing = WorldBackup.Folders(s);
                     if (existing.Count > 0)
-                        WorldBackup.Zip(s.Dir, existing, Path.Combine(backups, level + "-before-restore-" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".zip"));
+                    {
+                        string safety = Path.Combine(backups, level + "-before-restore-" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".zip");
+                        int skipped = WorldBackup.Zip(s.Dir, existing, safety);
+                        if (skipped > 0)
+                        {
+                            // the current world can't be saved completely, so it must not be replaced; the partial copy is useless
+                            try { File.Delete(safety); } catch { }
+                            throw new Exception(string.Format(L.T("мир не восстановлен, текущий мир не тронут: не удалось сохранить его копию, занятых файлов: {0}. Закройте программы, которые их используют, и попробуйте ещё раз.",
+                                "the world was not restored and the current one is untouched: it could not be backed up, busy files: {0}. Close the programs that use them and try again."), skipped));
+                        }
+                    }
                     string tmp = Path.Combine(s.Dir, ".restore-tmp");
                     if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
                     ZipFile.ExtractToDirectory(zip, tmp);
@@ -955,10 +956,11 @@ namespace McPanel
                 },
                 delegate
                 {
+                    worldBusy.Remove(s);
                     Log(L.T("Мир восстановлен из копии ", "World restored from ") + Path.GetFileName(zip), ConsolePanel);
                     RefreshBackups();
                 },
-                null);
+                delegate { worldBusy.Remove(s); });
         }
 
         // ---------- server settings ----------
@@ -967,7 +969,7 @@ namespace McPanel
         {
             loading = true;
             bool has = current != null;
-            motdBox.Text = has ? ReadProp("motd", "") : "";
+            motdBox.Text = has ? ServerInfo.MotdToField(ReadProp("motd", "")) : "";
             maxPlayersBox.Text = has ? ReadProp("max-players", "20") : "";
             portBox.Text = has ? ReadProp("server-port", "25565") : "";
             difficultyCombo.SetItems(difficultyCombo.Items.ToArray(), PropIndex(ReadProp("difficulty", "normal"), Difficulties, 2));
@@ -1017,7 +1019,7 @@ namespace McPanel
                 return;
             }
             Dictionary<string, string> v = new Dictionary<string, string>();
-            v["motd"] = motdBox.Text.Trim();
+            v["motd"] = ServerInfo.MotdFromField(motdBox.Text.Trim());
             v["max-players"] = maxPlayers.ToString();
             v["server-port"] = port.ToString();
             v["difficulty"] = Difficulties[Math.Max(0, difficultyCombo.SelectedIndex)];

@@ -584,6 +584,18 @@ namespace McPanel
 
         // ---------- CurseForge pack import ----------
 
+        // Full path of an archive entry inside root; null if the name leads outside it ("../", a drive letter) or is invalid.
+        static string PathInside(string root, string rel)
+        {
+            try
+            {
+                string prefix = Path.GetFullPath(root).TrimEnd('\\') + "\\";
+                string full = Path.GetFullPath(Path.Combine(prefix, rel.Replace('/', Path.DirectorySeparatorChar)));
+                return full.Length > prefix.Length && full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? full : null;
+            }
+            catch { return null; }
+        }
+
         // Reads manifest.json and modlist.html from the zip, extracts overrides/ into serverDir.
         public static CfPackMeta ParseCfPack(string zipPath, string serverDir)
         {
@@ -645,11 +657,13 @@ namespace McPanel
                     if (rel.StartsWith("mods/", StringComparison.OrdinalIgnoreCase) &&
                         rel.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
                     {
-                        string oldPath = Path.Combine(serverDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                        string oldPath = PathInside(serverDir, rel);
+                        if (oldPath == null) { meta.BadPaths++; continue; }
                         try { if (File.Exists(oldPath)) File.Delete(oldPath); } catch { }
                         rel = "shaderpacks/" + rel.Substring(5);
                     }
-                    string dest = Path.Combine(serverDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                    string dest = PathInside(serverDir, rel);
+                    if (dest == null) { meta.BadPaths++; continue; }
                     try
                     {
                         Directory.CreateDirectory(Path.GetDirectoryName(dest));
@@ -680,10 +694,10 @@ namespace McPanel
             return meta;
         }
 
-        // Downloads every mod of the pack. onMod is called for each mod: (name, success, details).
+        // Downloads every mod of the pack. onMod is called for each mod: (name, success, details); onNote — for messages that are not about a mod.
         // empty cfApiKey → Modrinth mode using the slugs from modlist.html.
         public static void ImportCfMods(CfPackMeta meta, string modsDir, string cfApiKey,
-            Action<string, bool, string> onMod)
+            Action<string, bool, string> onMod, Action<string> onNote)
         {
             Directory.CreateDirectory(modsDir);
 
@@ -726,7 +740,7 @@ namespace McPanel
                         string status = httpCode > 0 ? " (HTTP " + httpCode + ")" : "";
                         string hint = httpCode == 403 ? L.T(" — API ключ неверный или просроченный", " — the API key is invalid or expired") :
                                       httpCode == 401 ? L.T(" — требуется авторизация", " — authorization required") : "";
-                        onMod("CF API" + status + hint, false, L.T("Переключаюсь на Modrinth...", "Switching to Modrinth..."));
+                        onNote("CF API" + status + hint + ". " + L.T("Переключаюсь на Modrinth...", "Switching to Modrinth..."));
                         // Automatic fallback to Modrinth
                         goto modrinthFallback;
                     }
@@ -827,6 +841,11 @@ namespace McPanel
             }
         }
 
+        public static string BadPathsNote(CfPackMeta meta)
+        {
+            return string.Format(L.T("Пропущено файлов с недопустимым путём в архиве: {0}", "Files with an unsafe path in the archive skipped: {0}"), meta.BadPaths);
+        }
+
         // Normalises a folder name from overrides/ to the standard server folder name.
         static string NormalizeCfFolder(string folder)
         {
@@ -867,10 +886,10 @@ namespace McPanel
 
         // Imports a pack or a mod from a CurseForge share link. Requires an API key.
         // onStatus: a short message about the current step (for statusLabel).
-        // onMod: (name, success, details) — for every file being installed.
+        // onMod: (name, success, details) — for every file being installed; onNote — for messages that are not about a file.
         public static void ImportFromShareLink(string shareUrl, string modsDir, string serverDir,
             string cfApiKey, string serverMcVersion, string serverLoader,
-            Action<string> onStatus, Action<string, bool, string> onMod)
+            Action<string> onStatus, Action<string, bool, string> onMod, Action<string> onNote)
         {
             if (cfApiKey.Length == 0)
                 throw new Exception(L.T("Для импорта по ссылке CurseForge требуется API ключ.\nПолучить бесплатно: console.curseforge.com", "Importing by a CurseForge link requires an API key.\nGet one for free at console.curseforge.com"));
@@ -934,9 +953,10 @@ namespace McPanel
 
                 onStatus(L.T("Читаю архив...", "Reading the archive..."));
                 CfPackMeta meta = ParseCfPack(tmpZip, serverDir);
+                if (meta.BadPaths > 0) onNote(BadPathsNote(meta));
                 int total = cfApiKey.Length > 0 ? meta.Mods.Count : meta.Slugs.Count;
                 onStatus(L.T("Устанавливаю моды (", "Installing mods (") + total + ")...");
-                ImportCfMods(meta, modsDir, cfApiKey, onMod);
+                ImportCfMods(meta, modsDir, cfApiKey, onMod, onNote);
 
                 try { File.Delete(tmpZip); Directory.Delete(tmpDir); } catch { }
             }
@@ -1083,6 +1103,7 @@ namespace McPanel
         public string McVersion, Loader;
         public List<int[]> Mods = new List<int[]>();  // {projectId, fileId}
         public List<string> Slugs = new List<string>(); // from modlist.html
+        public int BadPaths;   // archive files not extracted because their path leads outside the server folder
     }
 
     class ProjectHit

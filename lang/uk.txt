@@ -539,3 +539,12 @@ Large biomes	Великі біоми
 Amplified	Розширений
 Single biome	Один біом
 [12:09:30] [Server thread/INFO]: <SkorpiS> hi everyone!	[12:09:30] [Server thread/INFO]: <SkorpiS> всім привіт!
+Automatic start cancelled: the server's files are being changed right now. Start it manually when that is done.	Автозапуск скасовано: файли сервера зараз змінюються. Запустіть його вручну, коли все завершиться.
+This server's files are already being changed — wait for that to finish.	Файли цього сервера вже змінюються — дочекайтеся завершення.
+The server will start when the world backup is finished.	Сервер запуститься, коли завершиться резервне копіювання світу.
+The scheduled restart is waiting for the world backup to finish.	Плановий перезапуск чекає, поки завершиться резервне копіювання світу.
+the world was not restored and the current one is untouched: it could not be backed up, busy files: {0}. Close the programs that use them and try again.	світ не відновлено, поточний світ не змінено: не вдалося зберегти його копію, зайнятих файлів: {0}. Закрийте програми, які їх використовують, і спробуйте ще раз.
+The program will close when the world backup is finished.	Програма закриється, коли буде готова копія світу.
+A world backup is in progress. Close the program when it is finished?	Зараз копіюється світ. Закрити програму, коли копія буде готова?
+The world backup is not finished yet. Abort it and close the program?\nThe unfinished copy will not be kept.	Копія світу ще не готова. Перервати копіювання і закрити програму?\nНезавершена копія не збережеться.
+Files with an unsafe path in the archive skipped: {0}	Пропущено файлів із неприпустимим шляхом в архіві: {0}
