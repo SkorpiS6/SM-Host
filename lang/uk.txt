@@ -553,3 +553,5 @@ The server stopped during the backup — the copy was deleted, making it again.	
 The backup was not made: the server did not exit within a minute.	Резервну копію не зроблено: сервер не завершився за хвилину.
 The backup was made, but the server did not confirm the save, so it may be incomplete: 	Копію зроблено, але сервер не підтвердив збереження світу, вона може бути неповною: 
 The server is still starting — it will stop as soon as it is up.	Сервер ще запускається — він зупиниться, щойно запуститься.
+The server did not report that it is up within a minute — sending the stop command now.	Сервер за хвилину не повідомив, що запустився, — надсилаю команду зупинки зараз.
+The import is still running — this window and the program can be closed when it is finished.	Імпорт ще триває — закрити вікно й програму можна буде, коли він закінчиться.

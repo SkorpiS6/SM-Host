@@ -1277,7 +1277,7 @@ namespace McPanel
                 foreach (Form f in OwnedForms)
                 {
                     ImportPackDialog import = f as ImportPackDialog;
-                    if (import != null && import.Importing) { e.Cancel = true; return; }
+                    if (import != null && import.Importing) { e.Cancel = true; import.RefuseClose(); return; }
                 }
             SaveConfig();
             if (state == State.Installing && e.CloseReason != CloseReason.WindowsShutDown)
@@ -1609,7 +1609,7 @@ namespace McPanel
         readonly NeonButton browseButton, importButton, closeButton;
         readonly ConsoleView log;
         readonly GlowLabel statusLabel;
-        bool importing;
+        bool importing, closeRefused;
         public bool Importing { get { return importing; } }
 
         static readonly Color LogOk = Color.FromArgb(100, 220, 130);
@@ -1697,9 +1697,20 @@ namespace McPanel
             if (importing && (e.CloseReason == CloseReason.UserClosing || e.CloseReason == CloseReason.None))
             {
                 e.Cancel = true;
-                System.Media.SystemSounds.Beep.Play();
+                RefuseClose();
             }
             base.OnFormClosing(e);
+        }
+
+        // Closing was asked for during the import, here or in the main window: shows this window and says why it stays open.
+        public void RefuseClose()
+        {
+            System.Media.SystemSounds.Beep.Play();
+            if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+            Activate();
+            if (closeRefused) return;   // one line per import is enough
+            closeRefused = true;
+            log.AppendLine(L.T("Импорт ещё идёт — закрыть окно и программу можно будет, когда он закончится.", "The import is still running — this window and the program can be closed when it is finished."), LogInfo);
         }
 
         // From the import thread to the window; if the window is gone, there is nothing to update.
@@ -1737,6 +1748,7 @@ namespace McPanel
                 return;
             }
             importing = true;
+            closeRefused = false;
             importButton.Enabled = false;
             browseButton.Enabled = false;
             closeButton.Enabled = false;

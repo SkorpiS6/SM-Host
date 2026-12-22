@@ -553,3 +553,5 @@ The server stopped during the backup — the copy was deleted, making it again.	
 The backup was not made: the server did not exit within a minute.	O backup não foi feito: o servidor não encerrou em um minuto.
 The backup was made, but the server did not confirm the save, so it may be incomplete: 	O backup foi feito, mas o servidor não confirmou o salvamento, então pode estar incompleto: 
 The server is still starting — it will stop as soon as it is up.	O servidor ainda está iniciando — ele vai parar assim que terminar de iniciar.
+The server did not report that it is up within a minute — sending the stop command now.	O servidor não avisou em um minuto que já iniciou — enviando o comando de parada agora.
+The import is still running — this window and the program can be closed when it is finished.	A importação ainda está em andamento — esta janela e o programa poderão ser fechados quando ela terminar.

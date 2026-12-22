@@ -50,7 +50,7 @@ namespace McPanel
         public bool StopPending;   // "stop" is sent when the backup is finished or the server is ready; State is already Stopping
         public bool Leaving;       // the server itself said it is stopping (e.g. /stop from a player)
         public bool RedoBackup;    // the copy was made while the server was stopping: make it again after the exit
-        public DateTime SaveDeadline, RedoDeadline;
+        public DateTime SaveDeadline, RedoDeadline, StopDeadline;
 
         public ServerRun(ServerInfo s) { Server = s; }
     }
@@ -504,6 +504,7 @@ namespace McPanel
             {
                 // new versions (seen on 1.21.11) lose a "stop" sent before "Done" and keep running; Inspect sends it afterwards
                 r.StopPending = true;
+                r.StopDeadline = DateTime.Now.AddMinutes(1);
                 LogTo(r.Server, L.T("Сервер ещё запускается — он остановится, как только запустится.", "The server is still starting — it will stop as soon as it is up."), ConsolePanel);
                 SetRunState(r, State.Stopping);
                 return;
@@ -803,6 +804,13 @@ namespace McPanel
                     r.SavingForBackup = false;
                     LogTo(r.Server, L.T("Сервер не подтвердил сохранение мира — копирую как есть.", "The server did not confirm the save — copying the world as is."), ConsoleWarn);
                     ZipBackup(r.Server, r, r.BackupAuto, false);
+                }
+                if (r.StopPending && !r.Ready && DateTime.Now > r.StopDeadline)
+                {
+                    // a long start or a core that never prints "Done"; StopPending stays: if "Done" comes later, "stop" is sent again
+                    r.StopDeadline = DateTime.MaxValue;
+                    LogTo(r.Server, L.T("Сервер за минуту не сообщил, что запустился, — отправляю команду остановки сейчас.", "The server did not report that it is up within a minute — sending the stop command now."), ConsoleWarn);
+                    SendTo(r, "stop");
                 }
                 if (r.RedoBackup && DateTime.Now > r.RedoDeadline)
                 {
