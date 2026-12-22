@@ -49,7 +49,7 @@ namespace McPanel
         public bool StopPending;   // "stop" is sent when the backup is finished; State is already Stopping
         public bool Leaving;       // the server itself said it is stopping (e.g. /stop from a player)
         public bool RedoBackup;    // the copy was made while the server was stopping: make it again after the exit
-        public DateTime SaveDeadline;
+        public DateTime SaveDeadline, RedoDeadline;
 
         public ServerRun(ServerInfo s) { Server = s; }
     }
@@ -156,7 +156,8 @@ namespace McPanel
         static readonly Regex TickTargetRx = new Regex(@"Target tick rate:\s*([\d.,]+)");
         static readonly Regex TickAvgRx = new Regex(@"Average time per tick:\s*([\d.,]+)\s*ms");
         static readonly Regex PaperTpsRx = new Regex(@"TPS from last 1m, 5m, 15m:\s*\D*?(\d+(?:[.,]\d+)?)");
-        static readonly Regex LeavingRx = new Regex(@"\]: Stopping server$");
+        // only the server's own line: the [time] [thread/level] [logger] prefixes and the text right after them, not chat with the same words
+        static readonly Regex LeavingRx = new Regex(@"^(\[[^\]]*\]\s*)+: Stopping server$");
         static readonly Regex SavedRx = new Regex(@"Saved the (game|world)|All dimensions are saved");
         // replies to the quiet TPS request that should not be shown in the console
         static readonly Regex QuietRx = new Regex(
@@ -452,7 +453,7 @@ namespace McPanel
         void StopRun(ServerRun r)
         {
             if (r.State == State.Stopping) return;
-            if (backingUp.Contains(r.Server))
+            if (backingUp.Contains(r.Server) && !r.RedoBackup)   // with RedoBackup nothing is being copied, the exit is what we wait for
             {
                 // the server saves the world when it stops, which must not happen while the world is being copied; ZipBackup sends "stop" afterwards
                 r.StopPending = true;
@@ -754,6 +755,13 @@ namespace McPanel
                     LogTo(r.Server, L.T("Сервер не подтвердил сохранение мира — копирую как есть.", "The server did not confirm the save — copying the world as is."), ConsoleWarn);
                     ZipBackup(r.Server, r, r.BackupAuto);
                 }
+                if (r.RedoBackup && DateTime.Now > r.RedoDeadline)
+                {
+                    // it hangs or was not stopping at all: give up the copy so that the server is not left blocked
+                    r.RedoBackup = r.Leaving = false;
+                    LogTo(r.Server, L.T("Резервная копия не сделана: сервер не завершился за минуту.", "The backup was not made: the server did not exit within a minute."), ConsoleError);
+                    BackupEnded(r.Server);
+                }
                 ScheduleTick(r);
             }
             UpdatePlayersHeader();
@@ -811,8 +819,34 @@ namespace McPanel
         {
             if (r == null) return false;
             if (RunOf(r.Server) == r) DrainRun(r);
-            if (RunOf(r.Server) != r || r.Leaving) return true;
+            return RunOf(r.Server) != r || r.Leaving || HasExited(r);
+        }
+
+        static bool HasExited(ServerRun r)
+        {
             try { return r.Proc.HasExited; } catch { return true; }
+        }
+
+        // The backup of s is over, successful or not: the server may start and the window may close.
+        void BackupEnded(ServerInfo s)
+        {
+            backingUp.Remove(s);
+            if (s == current)
+            {
+                backupButton.Enabled = state == State.Stopped || state == State.Running;
+                RefreshBackups();
+            }
+            if (startAfterBackup.Remove(s) && !closeAfterExit && Registry.Servers.Contains(s)) StartServer(s, true);
+            CloseWhenIdle();
+        }
+
+        // A stop that was put off until the end of the copying.
+        void SendPendingStop(ServerRun r)
+        {
+            if (!r.StopPending) return;
+            r.StopPending = false;
+            LogTo(r.Server, L.T("Остановка сервера...", "Stopping the server..."), ConsolePanel);
+            SendTo(r, "stop");
         }
 
         // r — the running server, null if it is stopped.
@@ -846,31 +880,26 @@ namespace McPanel
                         // (s stays in backingUp, so a restart waits for the new copy)
                         try { File.Delete(zip); } catch { }
                         LogTo(s, L.T("Сервер остановился во время резервного копирования — копия удалена, делаю её заново.", "The server stopped during the backup — the copy was deleted, making it again."), ConsoleWarn);
-                        if (RunOf(s) == r) r.RedoBackup = true;   // still exiting, OnServerExited goes on
-                        else ZipBackup(s, null, auto);
+                        if (RunOf(s) != r) { ZipBackup(s, null, auto); return; }
+                        // still exiting: OnServerExited makes the copy; if it doesn't exit in time, UpdateInfo gives up
+                        r.RedoBackup = true;
+                        r.RedoDeadline = DateTime.Now.AddSeconds(60);
+                        if (!HasExited(r))
+                        {
+                            SendTo(r, "save-on");
+                            SendPendingStop(r);
+                        }
                         return;
                     }
                     if (auto && error == null) { try { WorldBackup.Prune(backups, keep); } catch { } }
-                    backingUp.Remove(s);
                     bool alive = r != null && RunOf(s) == r;
                     if (alive && (r.State == State.Running || r.StopPending)) SendTo(r, "save-on");
                     if (error == null)
                         LogTo(s, L.T("Резервная копия готова: ", "Backup ready: ") + zip +
                             (skipped > 0 ? L.T(" (пропущено занятых файлов: ", " (busy files skipped: ") + skipped + ")" : ""), ConsolePanel);
                     else LogTo(s, L.T("Резервная копия не создана: ", "Backup failed: ") + error, ConsoleError);
-                    if (s == current)
-                    {
-                        backupButton.Enabled = state == State.Stopped || state == State.Running;
-                        RefreshBackups();
-                    }
-                    if (alive && r.StopPending)
-                    {
-                        r.StopPending = false;
-                        LogTo(s, L.T("Остановка сервера...", "Stopping the server..."), ConsolePanel);
-                        SendTo(r, "stop");
-                    }
-                    if (startAfterBackup.Remove(s) && !closeAfterExit && Registry.Servers.Contains(s)) StartServer(s, true);
-                    CloseWhenIdle();
+                    if (alive) SendPendingStop(r);
+                    BackupEnded(s);
                 });
             });
         }

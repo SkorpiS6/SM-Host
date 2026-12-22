@@ -550,3 +550,4 @@ The world backup is not finished yet. Abort it and close the program?\nThe unfin
 Files with an unsafe path in the archive skipped: {0}	Arquivos do ZIP ignorados por terem um caminho inseguro: {0}
 A world backup is in progress — the server will stop as soon as it is finished.	Um backup do mundo está em andamento — o servidor será parado assim que terminar.
 The server stopped during the backup — the copy was deleted, making it again.	O servidor parou durante o backup — a cópia foi excluída, fazendo de novo.
+The backup was not made: the server did not exit within a minute.	O backup não foi feito: o servidor não encerrou em um minuto.
