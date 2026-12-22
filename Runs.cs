@@ -46,7 +46,8 @@ namespace McPanel
         public int RestartWarned;
         public bool RestartWaits;   // the daily restart is due but waits for a backup to finish
         public bool SavingForBackup, BackupAuto;
-        public bool StopPending;   // "stop" is sent when the backup is finished; State is already Stopping
+        public bool Ready;         // the "Done" line was seen: from now on the server obeys commands
+        public bool StopPending;   // "stop" is sent when the backup is finished or the server is ready; State is already Stopping
         public bool Leaving;       // the server itself said it is stopping (e.g. /stop from a player)
         public bool RedoBackup;    // the copy was made while the server was stopping: make it again after the exit
         public DateTime SaveDeadline, RedoDeadline;
@@ -67,13 +68,50 @@ namespace McPanel
             return list;
         }
 
-        // Packs the folders into a zip (entries like world/...). Files a running server keeps locked
-        // (session.lock etc.) are skipped; returns how many were skipped.
+        // Packs the folders into a finished zip; returns how many busy files were skipped.
         public static int Zip(string root, List<string> folders, string zip)
         {
+            string part = zip + PartEnd;
+            int skipped = Pack(root, folders, part);
+            try { Publish(part, zip); }
+            catch { Discard(part); throw; }
+            return skipped;
+        }
+
+        public const string PartEnd = ".part";   // <name>.zip.part: not finished, or not known yet whether the copy is good
+
+        // Gives a packed file its final name.
+        public static void Publish(string part, string zip)
+        {
+            if (File.Exists(zip)) File.Delete(zip);
+            File.Move(part, zip);
+        }
+
+        public static void Discard(string part)
+        {
+            try { if (File.Exists(part)) File.Delete(part); } catch { }
+        }
+
+        // Deletes .part files left by a crash. Only for a server with no other backup being made.
+        public static void DeleteLeftParts(string backupsDir)
+        {
+            try
+            {
+                foreach (string f in Directory.GetFiles(backupsDir, "*.zip" + PartEnd))
+                {
+                    string n = Path.GetFileName(f);
+                    if (n.StartsWith("auto-") || n.StartsWith("world-") || n.Contains("-before-restore-")) Discard(f);
+                }
+            }
+            catch { }
+        }
+
+        // Packs the folders into the file part (entries like world/...). Files a running server keeps locked
+        // (session.lock etc.) are skipped; returns how many were skipped. On an error the file is deleted.
+        public static int Pack(string root, List<string> folders, string part)
+        {
             int skipped = 0;
-            Directory.CreateDirectory(Path.GetDirectoryName(zip));
-            string part = zip + ".part";
+            Directory.CreateDirectory(Path.GetDirectoryName(part));
             try
             {
                 using (FileStream fs = new FileStream(part, FileMode.Create))
@@ -101,18 +139,16 @@ namespace McPanel
                         }
                     }
                 }
-                if (File.Exists(zip)) File.Delete(zip);
-                File.Move(part, zip);
             }
             catch
             {
-                try { if (File.Exists(part)) File.Delete(part); } catch { }
+                Discard(part);
                 throw;
             }
             return skipped;
         }
 
-        public const string PartialEnd = "-partial.zip";   // auto-<time>-partial.zip: some files were busy and are not in the copy
+        public const string PartialEnd = "-partial.zip";   // <name>-partial.zip: some files were busy, or the server did not confirm the save
         const int KeepPartial = 2;
 
         // Keeps the keep newest complete auto backups (auto-*.zip) and, counted separately, the newest incomplete ones,
@@ -253,10 +289,13 @@ namespace McPanel
 
         void StartServer(ServerInfo s, bool quiet) { StartServer(s, quiet, false); }
 
+        // The program is closing: a server started now would be left without a window.
+        bool ShuttingDown { get { return closeAfterExit || fadingClose; } }
+
         // quiet: start without questions (autostart, restart) — on a problem only a console message.
         void StartServer(ServerInfo s, bool quiet, bool javaTried)
         {
-            if (s == null || RunOf(s) != null) return;
+            if (s == null || RunOf(s) != null || ShuttingDown) return;   // also after the Java download below
             if (worldBusy.Contains(s))
             {
                 if (quiet) LogTo(s, L.T("Автозапуск отменён: файлы сервера сейчас меняются. Запустите его вручную, когда всё закончится.", "Automatic start cancelled: the server's files are being changed right now. Start it manually when that is done."), ConsoleWarn);
@@ -306,7 +345,7 @@ namespace McPanel
                 DialogResult q = MessageBox.Show(this,
                     why + "\n\n" + L.T("Поменять порт сервера «", "Change the port of “") + s.Name + L.T("» на ", "” to ") + free + L.T(" и запустить его?\nДрузьям тогда понадобится адрес с этим портом.", " and start it?\nFriends will then need the address with this port."),
                     AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if (q != DialogResult.Yes) return;
+                if (q != DialogResult.Yes || ShuttingDown) return;
                 try
                 {
                     Dictionary<string, string> v = new Dictionary<string, string>();
@@ -461,6 +500,14 @@ namespace McPanel
                 SetRunState(r, State.Stopping);
                 return;
             }
+            if (!r.Ready)
+            {
+                // new versions (seen on 1.21.11) lose a "stop" sent before "Done" and keep running; Inspect sends it afterwards
+                r.StopPending = true;
+                LogTo(r.Server, L.T("Сервер ещё запускается — он остановится, как только запустится.", "The server is still starting — it will stop as soon as it is up."), ConsolePanel);
+                SetRunState(r, State.Stopping);
+                return;
+            }
             LogTo(r.Server, L.T("Остановка сервера...", "Stopping the server..."), ConsolePanel);
             SetRunState(r, State.Stopping);
             SendTo(r, "stop");
@@ -483,7 +530,7 @@ namespace McPanel
             {
                 // it stopped before the save was confirmed, or while the copy was being made: the world is on disk now, copy it
                 r.SavingForBackup = r.RedoBackup = false;
-                ZipBackup(s, null, r.BackupAuto);
+                ZipBackup(s, null, r.BackupAuto, true);
             }
             if (s == current && state != State.Installing) SetState(State.Stopped);
             else
@@ -607,15 +654,17 @@ namespace McPanel
 
         void Inspect(ServerRun r, string line)
         {
-            if (r.State == State.Starting && line.Contains("Done (") && line.Contains("For help"))
+            if (!r.Ready && line.Contains("Done (") && line.Contains("For help"))
             {
-                SetRunState(r, State.Running);
+                r.Ready = true;
+                if (r.State == State.Starting) SetRunState(r, State.Running);
+                else SendPendingStop(r);
                 return;
             }
             if (r.SavingForBackup && SavedRx.IsMatch(line))
             {
                 r.SavingForBackup = false;
-                ZipBackup(r.Server, r, r.BackupAuto);
+                ZipBackup(r.Server, r, r.BackupAuto, true);
                 return;
             }
             if (LeavingRx.IsMatch(line)) { r.Leaving = true; return; }
@@ -753,7 +802,7 @@ namespace McPanel
                 {
                     r.SavingForBackup = false;
                     LogTo(r.Server, L.T("Сервер не подтвердил сохранение мира — копирую как есть.", "The server did not confirm the save — copying the world as is."), ConsoleWarn);
-                    ZipBackup(r.Server, r, r.BackupAuto);
+                    ZipBackup(r.Server, r, r.BackupAuto, false);
                 }
                 if (r.RedoBackup && DateTime.Now > r.RedoDeadline)
                 {
@@ -811,7 +860,7 @@ namespace McPanel
                 SendTo(r, "save-off");
                 SendTo(r, "save-all flush");
             }
-            else ZipBackup(s, null, auto);
+            else ZipBackup(s, null, auto, true);
         }
 
         // Did the server stop (or start stopping) while its world was being copied?
@@ -849,12 +898,13 @@ namespace McPanel
             SendTo(r, "stop");
         }
 
-        // r — the running server, null if it is stopped.
-        void ZipBackup(ServerInfo s, ServerRun r, bool auto)
+        // r — the running server, null if it is stopped. saved: the world on disk is complete (the server confirmed the save or has exited).
+        // The archive stays a .part file until it is known what it is: complete, partial or useless.
+        void ZipBackup(ServerInfo s, ServerRun r, bool auto, bool saved)
         {
             List<string> folders = WorldBackup.Folders(s);
             string backups = Path.Combine(s.Dir, "backups");
-            string zip = Path.Combine(backups, (auto ? "auto-" : "world-") + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".zip");
+            string zip = Path.Combine(backups, (auto ? "auto-" : "world-") + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".zip"), part = zip + WorldBackup.PartEnd;
             int keep = s.BackupKeep;
             ThreadPool.QueueUserWorkItem(delegate
             {
@@ -862,25 +912,20 @@ namespace McPanel
                 int skipped = 0;
                 try
                 {
-                    skipped = WorldBackup.Zip(s.Dir, folders, zip);
-                    if (auto && skipped > 0)
-                    {
-                        string partial = zip.Substring(0, zip.Length - 4) + WorldBackup.PartialEnd;
-                        try { File.Move(zip, partial); }
-                        catch { File.Delete(zip); throw; }   // it must not stay under the name of a complete copy
-                        zip = partial;
-                    }
+                    WorldBackup.DeleteLeftParts(backups);
+                    skipped = WorldBackup.Pack(s.Dir, folders, part);
                 }
                 catch (Exception ex) { error = ex.Message; }
                 Ui(delegate
                 {
-                    if (LeftDuringBackup(r) && !WorldBackup.Cancel)
+                    bool left = LeftDuringBackup(r);
+                    if (left) WorldBackup.Discard(part);
+                    if (left && !WorldBackup.Cancel)
                     {
                         // the world was changing while it was copied: throw the copy away and make it from the stopped server
                         // (s stays in backingUp, so a restart waits for the new copy)
-                        try { File.Delete(zip); } catch { }
                         LogTo(s, L.T("Сервер остановился во время резервного копирования — копия удалена, делаю её заново.", "The server stopped during the backup — the copy was deleted, making it again."), ConsoleWarn);
-                        if (RunOf(s) != r) { ZipBackup(s, null, auto); return; }
+                        if (RunOf(s) != r) { ZipBackup(s, null, auto, true); return; }
                         // still exiting: OnServerExited makes the copy; if it doesn't exit in time, UpdateInfo gives up
                         r.RedoBackup = true;
                         r.RedoDeadline = DateTime.Now.AddSeconds(60);
@@ -891,12 +936,20 @@ namespace McPanel
                         }
                         return;
                     }
+                    if (left && error == null) error = new OperationCanceledException().Message;
+                    if (error == null)
+                    {
+                        if (!saved || (auto && skipped > 0)) zip = zip.Substring(0, zip.Length - 4) + WorldBackup.PartialEnd;
+                        try { WorldBackup.Publish(part, zip); }
+                        catch (Exception ex) { error = ex.Message; WorldBackup.Discard(part); }
+                    }
                     if (auto && error == null) { try { WorldBackup.Prune(backups, keep); } catch { } }
                     bool alive = r != null && RunOf(s) == r;
                     if (alive && (r.State == State.Running || r.StopPending)) SendTo(r, "save-on");
                     if (error == null)
-                        LogTo(s, L.T("Резервная копия готова: ", "Backup ready: ") + zip +
-                            (skipped > 0 ? L.T(" (пропущено занятых файлов: ", " (busy files skipped: ") + skipped + ")" : ""), ConsolePanel);
+                        LogTo(s, (saved ? L.T("Резервная копия готова: ", "Backup ready: ")
+                                        : L.T("Копия сделана, но сервер не подтвердил сохранение мира, она может быть неполной: ", "The backup was made, but the server did not confirm the save, so it may be incomplete: ")) + zip +
+                            (skipped > 0 ? L.T(" (пропущено занятых файлов: ", " (busy files skipped: ") + skipped + ")" : ""), saved ? ConsolePanel : ConsoleWarn);
                     else LogTo(s, L.T("Резервная копия не создана: ", "Backup failed: ") + error, ConsoleError);
                     if (alive) SendPendingStop(r);
                     BackupEnded(s);

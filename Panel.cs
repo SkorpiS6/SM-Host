@@ -1335,7 +1335,8 @@ namespace McPanel
                         L.T("Сейчас копируется мир. Закрыть программу, когда копия будет готова?", "A world backup is in progress. Close the program when it is finished?"),
                         AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                     if (q != DialogResult.Yes) { e.Cancel = true; return; }
-                    if (backingUp.Count > 0)   // it could have finished while the question was open
+                    // while the question was open the backup could have finished and started a server that waited for it
+                    if (runs.Count > 0 || backingUp.Count > 0)
                     {
                         StopAllAndClose();
                         e.Cancel = true;
@@ -1349,6 +1350,7 @@ namespace McPanel
                         L.T("Копия мира ещё не готова. Прервать копирование и закрыть программу?\nНезаконченная копия не сохранится.", "The world backup is not finished yet. Abort it and close the program?\nThe unfinished copy will not be kept."),
                         AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
                     if (q != DialogResult.Yes) { e.Cancel = true; return; }
+                    if (runs.Count > 0) { StopAllAndClose(); e.Cancel = true; return; }
                     WorldBackup.Cancel = true;
                 }
             }

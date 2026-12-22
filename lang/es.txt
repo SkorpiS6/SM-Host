@@ -551,3 +551,5 @@ Files with an unsafe path in the archive skipped: {0}	Archivos del ZIP omitidos 
 A world backup is in progress — the server will stop as soon as it is finished.	Se está haciendo una copia de seguridad del mundo: el servidor se detendrá en cuanto termine.
 The server stopped during the backup — the copy was deleted, making it again.	El servidor se detuvo durante la copia de seguridad: la copia se ha eliminado, se hace de nuevo.
 The backup was not made: the server did not exit within a minute.	La copia de seguridad no se hizo: el servidor no se cerró en un minuto.
+The backup was made, but the server did not confirm the save, so it may be incomplete: 	La copia se hizo, pero el servidor no confirmó el guardado, así que puede estar incompleta: 
+The server is still starting — it will stop as soon as it is up.	El servidor todavía está arrancando: se detendrá en cuanto termine de arrancar.
