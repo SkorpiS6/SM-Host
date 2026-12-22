@@ -548,3 +548,5 @@ The program will close when the world backup is finished.	Програма за�
 A world backup is in progress. Close the program when it is finished?	Зараз копіюється світ. Закрити програму, коли копія буде готова?
 The world backup is not finished yet. Abort it and close the program?\nThe unfinished copy will not be kept.	Копія світу ще не готова. Перервати копіювання і закрити програму?\nНезавершена копія не збережеться.
 Files with an unsafe path in the archive skipped: {0}	Пропущено файлів із неприпустимим шляхом в архіві: {0}
+A world backup is in progress — the server will stop as soon as it is finished.	Триває резервне копіювання світу — сервер зупиниться, щойно воно завершиться.
+The server stopped during the backup — the copy was deleted, making it again.	Сервер зупинився під час резервного копіювання — копію видалено, роблю її заново.

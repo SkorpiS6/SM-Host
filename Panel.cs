@@ -1355,7 +1355,7 @@ namespace McPanel
             if (e.CloseReason == CloseReason.WindowsShutDown)
             {
                 foreach (ServerRun run in runs.Values)
-                    if (run.State != State.Stopping) SendTo(run, "stop");
+                    if (run.State != State.Stopping || run.StopPending) SendTo(run, "stop");
                 DateTime until = DateTime.Now.AddSeconds(20);
                 foreach (ServerRun run in runs.Values)
                 {

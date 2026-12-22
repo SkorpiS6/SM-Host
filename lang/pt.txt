@@ -548,3 +548,5 @@ The program will close when the world backup is finished.	O programa será fecha
 A world backup is in progress. Close the program when it is finished?	Um backup do mundo está em andamento. Fechar o programa quando terminar?
 The world backup is not finished yet. Abort it and close the program?\nThe unfinished copy will not be kept.	O backup do mundo ainda não terminou. Cancelar e fechar o programa?\nA cópia incompleta não será mantida.
 Files with an unsafe path in the archive skipped: {0}	Arquivos do ZIP ignorados por terem um caminho inseguro: {0}
+A world backup is in progress — the server will stop as soon as it is finished.	Um backup do mundo está em andamento — o servidor será parado assim que terminar.
+The server stopped during the backup — the copy was deleted, making it again.	O servidor parou durante o backup — a cópia foi excluída, fazendo de novo.

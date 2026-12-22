@@ -46,6 +46,9 @@ namespace McPanel
         public int RestartWarned;
         public bool RestartWaits;   // the daily restart is due but waits for a backup to finish
         public bool SavingForBackup, BackupAuto;
+        public bool StopPending;   // "stop" is sent when the backup is finished; State is already Stopping
+        public bool Leaving;       // the server itself said it is stopping (e.g. /stop from a player)
+        public bool RedoBackup;    // the copy was made while the server was stopping: make it again after the exit
         public DateTime SaveDeadline;
 
         public ServerRun(ServerInfo s) { Server = s; }
@@ -109,14 +112,25 @@ namespace McPanel
             return skipped;
         }
 
-        // Keeps only the keep newest auto backups (auto-*.zip); manual backups are left alone.
+        public const string PartialEnd = "-partial.zip";   // auto-<time>-partial.zip: some files were busy and are not in the copy
+        const int KeepPartial = 2;
+
+        // Keeps the keep newest complete auto backups (auto-*.zip) and, counted separately, the newest incomplete ones,
+        // so incomplete copies never push out complete ones. Manual backups are left alone.
         public static void Prune(string backupsDir, int keep)
         {
             if (!Directory.Exists(backupsDir)) return;
-            List<FileInfo> files = new List<FileInfo>();
-            foreach (string f in Directory.GetFiles(backupsDir, "auto-*.zip")) files.Add(new FileInfo(f));
+            List<FileInfo> full = new List<FileInfo>(), partial = new List<FileInfo>();
+            foreach (string f in Directory.GetFiles(backupsDir, "auto-*.zip"))
+                (f.EndsWith(PartialEnd, StringComparison.OrdinalIgnoreCase) ? partial : full).Add(new FileInfo(f));
+            DeleteOld(full, Math.Max(1, keep));
+            DeleteOld(partial, KeepPartial);
+        }
+
+        static void DeleteOld(List<FileInfo> files, int keep)
+        {
             files.Sort(delegate(FileInfo a, FileInfo b) { return b.LastWriteTime.CompareTo(a.LastWriteTime); });
-            for (int i = Math.Max(1, keep); i < files.Count; i++)
+            for (int i = keep; i < files.Count; i++)
             {
                 try { files[i].Delete(); } catch { }
             }
@@ -142,6 +156,7 @@ namespace McPanel
         static readonly Regex TickTargetRx = new Regex(@"Target tick rate:\s*([\d.,]+)");
         static readonly Regex TickAvgRx = new Regex(@"Average time per tick:\s*([\d.,]+)\s*ms");
         static readonly Regex PaperTpsRx = new Regex(@"TPS from last 1m, 5m, 15m:\s*\D*?(\d+(?:[.,]\d+)?)");
+        static readonly Regex LeavingRx = new Regex(@"\]: Stopping server$");
         static readonly Regex SavedRx = new Regex(@"Saved the (game|world)|All dimensions are saved");
         // replies to the quiet TPS request that should not be shown in the console
         static readonly Regex QuietRx = new Regex(
@@ -437,9 +452,16 @@ namespace McPanel
         void StopRun(ServerRun r)
         {
             if (r.State == State.Stopping) return;
+            if (backingUp.Contains(r.Server))
+            {
+                // the server saves the world when it stops, which must not happen while the world is being copied; ZipBackup sends "stop" afterwards
+                r.StopPending = true;
+                LogTo(r.Server, L.T("Идёт резервное копирование мира — сервер остановится, как только оно закончится.", "A world backup is in progress — the server will stop as soon as it is finished."), ConsolePanel);
+                SetRunState(r, State.Stopping);
+                return;
+            }
             LogTo(r.Server, L.T("Остановка сервера...", "Stopping the server..."), ConsolePanel);
             SetRunState(r, State.Stopping);
-            if (r.SavingForBackup || backingUp.Contains(r.Server)) SendTo(r, "save-on");   // a backup is running — make sure the world gets saved
             SendTo(r, "stop");
         }
 
@@ -456,10 +478,10 @@ namespace McPanel
             if (s == current) ClearPlayers();
             if (code == 0) LogTo(s, L.T("Сервер остановлен.", "Server stopped."), ConsolePanel);
             else LogTo(s, L.T("Сервер завершился с ошибкой (код ", "The server exited with an error (code ") + code + L.T("). Причина обычно видна в строках выше.", "). The reason is usually in the lines above."), ConsoleError);
-            if (r.SavingForBackup)
+            if (r.SavingForBackup || r.RedoBackup)
             {
-                // it stopped before the save was confirmed: the world is already on disk, finish the copy
-                r.SavingForBackup = false;
+                // it stopped before the save was confirmed, or while the copy was being made: the world is on disk now, copy it
+                r.SavingForBackup = r.RedoBackup = false;
                 ZipBackup(s, null, r.BackupAuto);
             }
             if (s == current && state != State.Installing) SetState(State.Stopped);
@@ -595,6 +617,7 @@ namespace McPanel
                 ZipBackup(r.Server, r, r.BackupAuto);
                 return;
             }
+            if (LeavingRx.IsMatch(line)) { r.Leaving = true; return; }
             Match m = JoinRx.Match(line);
             if (m.Success)
             {
@@ -783,6 +806,16 @@ namespace McPanel
             else ZipBackup(s, null, auto);
         }
 
+        // Did the server stop (or start stopping) while its world was being copied?
+        bool LeftDuringBackup(ServerRun r)
+        {
+            if (r == null) return false;
+            if (RunOf(r.Server) == r) DrainRun(r);
+            if (RunOf(r.Server) != r || r.Leaving) return true;
+            try { return r.Proc.HasExited; } catch { return true; }
+        }
+
+        // r — the running server, null if it is stopped.
         void ZipBackup(ServerInfo s, ServerRun r, bool auto)
         {
             List<string> folders = WorldBackup.Folders(s);
@@ -796,13 +829,31 @@ namespace McPanel
                 try
                 {
                     skipped = WorldBackup.Zip(s.Dir, folders, zip);
-                    if (auto && skipped == 0) WorldBackup.Prune(backups, keep);   // an incomplete copy must not push out complete ones
+                    if (auto && skipped > 0)
+                    {
+                        string partial = zip.Substring(0, zip.Length - 4) + WorldBackup.PartialEnd;
+                        try { File.Move(zip, partial); }
+                        catch { File.Delete(zip); throw; }   // it must not stay under the name of a complete copy
+                        zip = partial;
+                    }
                 }
                 catch (Exception ex) { error = ex.Message; }
                 Ui(delegate
                 {
+                    if (LeftDuringBackup(r) && !WorldBackup.Cancel)
+                    {
+                        // the world was changing while it was copied: throw the copy away and make it from the stopped server
+                        // (s stays in backingUp, so a restart waits for the new copy)
+                        try { File.Delete(zip); } catch { }
+                        LogTo(s, L.T("Сервер остановился во время резервного копирования — копия удалена, делаю её заново.", "The server stopped during the backup — the copy was deleted, making it again."), ConsoleWarn);
+                        if (RunOf(s) == r) r.RedoBackup = true;   // still exiting, OnServerExited goes on
+                        else ZipBackup(s, null, auto);
+                        return;
+                    }
+                    if (auto && error == null) { try { WorldBackup.Prune(backups, keep); } catch { } }
                     backingUp.Remove(s);
-                    if (r != null && RunOf(s) == r && r.State == State.Running) SendTo(r, "save-on");
+                    bool alive = r != null && RunOf(s) == r;
+                    if (alive && (r.State == State.Running || r.StopPending)) SendTo(r, "save-on");
                     if (error == null)
                         LogTo(s, L.T("Резервная копия готова: ", "Backup ready: ") + zip +
                             (skipped > 0 ? L.T(" (пропущено занятых файлов: ", " (busy files skipped: ") + skipped + ")" : ""), ConsolePanel);
@@ -811,6 +862,12 @@ namespace McPanel
                     {
                         backupButton.Enabled = state == State.Stopped || state == State.Running;
                         RefreshBackups();
+                    }
+                    if (alive && r.StopPending)
+                    {
+                        r.StopPending = false;
+                        LogTo(s, L.T("Остановка сервера...", "Stopping the server..."), ConsolePanel);
+                        SendTo(r, "stop");
                     }
                     if (startAfterBackup.Remove(s) && !closeAfterExit && Registry.Servers.Contains(s)) StartServer(s, true);
                     CloseWhenIdle();
@@ -832,7 +889,7 @@ namespace McPanel
             return true;
         }
 
-        // Time of the newest auto backup on disk; MinValue if there are none yet.
+        // Time of the newest auto backup on disk, complete or not; MinValue if there are none yet.
         static DateTime LastAutoBackup(ServerInfo s)
         {
             DateTime last = DateTime.MinValue;
@@ -894,7 +951,8 @@ namespace McPanel
                 if (cmd.Length > 0)
                 {
                     Append(s, "> " + cmd, ConsoleEcho);
-                    SendTo(r, cmd);
+                    if (cmd == "stop") StopRun(r);
+                    else SendTo(r, cmd);
                 }
             }
             if (r.NextRestart == DateTime.MaxValue) return;
