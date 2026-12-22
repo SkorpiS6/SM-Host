@@ -280,6 +280,7 @@ namespace McPanel
             StartPosition = FormStartPosition.CenterScreen;
             SetThemeIcon();
 
+            loading = true;   // until RefreshServerUi: filling the fields must not overwrite the selected server's memory and address
             BuildControls();
 
             int totalGb = TotalRamGb();

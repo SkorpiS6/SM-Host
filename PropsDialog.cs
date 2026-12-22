@@ -423,7 +423,7 @@ namespace McPanel
             foreach (KeyValuePair<string, Control> kv in editors)
             {
                 Def d = (Def)kv.Value.Tag;
-                string now = Current(kv.Key, kv.Value);
+                string now = server.PropValue(kv.Key, Current(kv.Key, kv.Value));
                 long num;
                 if (d.Kind == 'n' && now.Length > 0 && !long.TryParse(now, out num))
                 {

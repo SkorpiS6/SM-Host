@@ -147,8 +147,8 @@ namespace McPanel
                     "enforce-secure-profile=" + (job.AllowPirates ? "false" : "true") + "\r\n" +
                     "view-distance=10\r\n" +
                     "simulation-distance=8\r\n" +
-                    "difficulty=normal\r\n" +
-                    "gamemode=survival\r\n" +
+                    "difficulty=" + s.PropValue("difficulty", "normal") + "\r\n" +
+                    "gamemode=" + s.PropValue("gamemode", "survival") + "\r\n" +
                     "white-list=false\r\n" +
                     "motd=" + Ascii(job.Name) + "\r\n", Encoding.ASCII);
             s.Save();

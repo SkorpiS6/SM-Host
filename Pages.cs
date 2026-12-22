@@ -57,8 +57,7 @@ namespace McPanel
         string lanText = "";
         int playersShown = -1;
 
-        static readonly string[] Difficulties = { "peaceful", "easy", "normal", "hard" };
-        static readonly string[] GameModes = { "survival", "creative", "adventure", "spectator" };
+        static readonly string[] Difficulties = ServerInfo.Difficulties, GameModes = ServerInfo.GameModes;
 
         int SideW { get { return S(232); } }
 

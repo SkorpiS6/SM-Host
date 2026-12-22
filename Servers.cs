@@ -142,6 +142,21 @@ namespace McPanel
             return list;
         }
 
+        public static readonly string[] Difficulties = { "peaceful", "easy", "normal", "hard" };
+        public static readonly string[] GameModes = { "survival", "creative", "adventure", "spectator" };
+
+        // The value in the form this server's version reads: before 1.14 difficulty and gamemode are numbers,
+        // a word there is replaced with the default at startup.
+        public string PropValue(string key, string value)
+        {
+            string[] names = key == "difficulty" ? Difficulties : key == "gamemode" ? GameModes : null;
+            if (names == null) return value;
+            Version v = Catalog.V(McVersion);
+            if (v.Major == 0 || v >= new Version(1, 14, 0)) return value;   // Major 0: the version is unknown
+            int i = Array.IndexOf(names, value.Trim().ToLowerInvariant());
+            return i >= 0 ? i.ToString() : value;
+        }
+
         // Changes or adds server.properties keys; other lines and comments stay as they were.
         public void WriteProps(Dictionary<string, string> values)
         {
@@ -154,10 +169,10 @@ namespace McPanel
                 if (eq <= 0 || lines[i].TrimStart().StartsWith("#")) continue;
                 string key = lines[i].Substring(0, eq).Trim();
                 string v;
-                if (values.TryGetValue(key, out v)) { lines[i] = key + "=" + Escape(v); done.Add(key); }
+                if (values.TryGetValue(key, out v)) { lines[i] = key + "=" + Escape(PropValue(key, v)); done.Add(key); }
             }
             foreach (KeyValuePair<string, string> kv in values)
-                if (!done.Contains(kv.Key)) lines.Add(kv.Key + "=" + Escape(kv.Value));
+                if (!done.Contains(kv.Key)) lines.Add(kv.Key + "=" + Escape(PropValue(kv.Key, kv.Value)));
             File.WriteAllLines(f, lines.ToArray(), new UTF8Encoding(false));
         }
 
