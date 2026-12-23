@@ -127,13 +127,27 @@ namespace McPanel
             catch { }
         }
 
+        // Reads a file the running server may write to at any moment. File.ReadAllLines would lock it against writing, and old servers
+        // (seen on 1.12.2) that can't save server.properties retry in a recursion, each time printing a longer stack trace.
+        static List<string> ReadShared(string file)
+        {
+            List<string> lines = new List<string>();
+            using (FileStream fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            using (StreamReader r = new StreamReader(fs))
+            {
+                string line;
+                while ((line = r.ReadLine()) != null) lines.Add(line);
+            }
+            return lines;
+        }
+
         // Every server.properties key in file order; an empty list if the file doesn't exist yet.
         public List<KeyValuePair<string, string>> ReadAllProps()
         {
             List<KeyValuePair<string, string>> list = new List<KeyValuePair<string, string>>();
             string f = Path.Combine(Dir, "server.properties");
             if (!File.Exists(f)) return list;
-            foreach (string line in File.ReadAllLines(f))
+            foreach (string line in ReadShared(f))
             {
                 int eq = line.IndexOf('=');
                 if (eq <= 0 || line.TrimStart().StartsWith("#")) continue;
@@ -259,7 +273,7 @@ namespace McPanel
             {
                 string f = Path.Combine(Dir, "server.properties");
                 if (!File.Exists(f)) return fallback;
-                foreach (string line in File.ReadAllLines(f))
+                foreach (string line in ReadShared(f))
                     if (line.StartsWith(key + "="))
                     {
                         string v = line.Substring(key.Length + 1).Trim();

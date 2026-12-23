@@ -1,17 +1,50 @@
-# Release v1.3.1
+# Release v1.3.2
 
-**Tag:** `v1.3.1`
-**Title:** SM Host 1.3.1
+**Tag:** `v1.3.2`
+**Title:** SM Host 1.3.2
 **Asset:** `SM Host.zip` (`SM Host.exe` + `GUIDE.txt` + `ИНСТРУКЦИЯ.txt`)
 
 Everything below, from "What's new" to the end, goes into the release description on GitHub.
 
 ---
 
-## What's new in 1.3.1 / Что нового
+## What's new in 1.3.2 / Что нового
 
-- New author in Credits, LICENSE and the guides: **Kot_Tvoego_Druga**. / Новый автор в Credits, LICENSE и инструкциях: **Kot_Tvoego_Druga**.
-- The exe's file description is now in English. / Описание файла exe теперь на английском.
+**English**
+
+> **Security fix, please update.** A specially made modpack archive could write files outside the server folder during import. Such files are now skipped, and the import log says how many.
+
+- **Backups are safer.** Stop, Restart and closing the program wait until the world copy is finished. If the server exits during the copy, the copy is made again.
+- **Incomplete copies are marked.** If the server didn't confirm the save, or an auto backup skipped busy files, the name ends in `-partial.zip`. Such copies never push out the complete ones.
+- **Restoring is safer.** If the current world can't be saved first, it is left untouched.
+- **Stop works while the server is starting.** The server stops as soon as it is up; if it doesn't report that within a minute, the stop command is sent anyway.
+- **No server is left running** after you close the program, even if it was starting at that moment.
+- Memory and the address for friends are no longer reset when the program starts.
+- Difficulty and game mode are saved correctly on versions before 1.14.
+- The panel no longer gets in the way when the server saves `server.properties`. On old versions (1.12.2 and Forge for it) that could flood the console with errors and leave the server shown as "Starting".
+- Servers on a disconnected drive stay in the list.
+- A two-line server description (MOTD) survives saving.
+- The import window can't be closed halfway through, and an import error no longer closes the program.
+
+**Known issue:** closing the window in the first half-second after it appears can crash the program. Wait until the window has fully appeared.
+
+**Русский**
+
+> **Исправление безопасности, обновитесь.** Специально сделанный архив сборки мог при импорте записать файлы за пределы папки сервера. Теперь такие файлы пропускаются, а в логе импорта видно, сколько их было.
+
+- **Бэкапы надёжнее.** «Остановить», «Перезапустить» и закрытие программы ждут, пока мир скопируется. Если сервер завершился посреди копирования, копия делается заново.
+- **Неполные копии помечены.** Если сервер не подтвердил сохранение или автобэкап пропустил занятые файлы, имя заканчивается на `-partial.zip`. Полные копии такие не вытесняют.
+- **Восстановление надёжнее.** Если текущий мир не удалось сначала сохранить, он остаётся нетронутым.
+- **«Остановить» работает и во время запуска.** Сервер остановится, как только запустится, а если за минуту об этом не сообщит, команда остановки уйдёт всё равно.
+- **Сервер не остаётся работать** после закрытия программы, даже если в этот момент он запускался.
+- Память и адрес для друзей больше не сбрасываются при запуске программы.
+- Сложность и режим игры правильно сохраняются на версиях до 1.14.
+- Панель больше не мешает серверу сохранять `server.properties`. На старых версиях (1.12.2 и Forge для неё) из-за этого консоль могло завалить ошибками, а сервер так и показывался как «Запускается».
+- Серверы на отключённом диске остаются в списке.
+- Описание сервера (MOTD) в две строки не портится при сохранении.
+- Окно импорта нельзя закрыть на середине, а ошибка импорта больше не закрывает программу.
+
+**Известная проблема:** если закрыть окно в первые полсекунды после появления, программа может вылететь. Дождитесь, пока окно появится полностью.
 
 ## English
 
@@ -59,8 +92,8 @@ SM Host — панель для своего сервера Minecraft на Windo
 
 | File | SHA-256 |
 |---|---|
-| `SM Host.zip` | `98DFAEF16A6FB3F05478C173B43685DD7BCBE8609F2A757C07F46E4B5E006DE7` |
-| `SM Host.exe` | `44C2ED4A380D6B7BA4438D20A6A7615BFFA0D0BC58BA5A343F9D1365AB954B31` |
+| `SM Host.zip` | `72968EEF900722455599465413A51971457C5D5D50C1D5B2C142329478F90DD0` |
+| `SM Host.exe` | `0D29418FEF534AAE5B2BB4DA577FF0A47179363F74290384334A0AE919A16953` |
 
 Verify / Проверка (PowerShell, in the folder with the file):
 

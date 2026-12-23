@@ -50,7 +50,8 @@ namespace McPanel
         public bool StopPending;   // "stop" is sent when the backup is finished or the server is ready; State is already Stopping
         public bool Leaving;       // the server itself said it is stopping (e.g. /stop from a player)
         public bool RedoBackup;    // the copy was made while the server was stopping: make it again after the exit
-        public DateTime SaveDeadline, RedoDeadline, StopDeadline;
+        public DateTime SaveDeadline, RedoDeadline;
+        public DateTime StopDeadline = DateTime.MaxValue;   // set only when "stop" waits for "Done", not when it waits for a backup
 
         public ServerRun(ServerInfo s) { Server = s; }
     }

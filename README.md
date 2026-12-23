@@ -25,7 +25,7 @@ A Windows panel for your own Minecraft server: create, run, mods, backups and ac
 - **Console.** Command history with the arrow keys and TAB completion (commands and player names).
 - **Plugins and mods from Modrinth.** Plugins for Paper, mods for Fabric, Forge and NeoForge: search, categories, project page, install with dependencies, removal to the Recycle Bin.
 - **CurseForge modpack import** from a zip or a share link (needs your own CurseForge API key).
-- **Live world backups** without kicking players. The Nether and the End are included, and restoring first makes a safety copy of the current world.
+- **Live world backups** without kicking players. The Nether and the End are included, and restoring first makes a safety copy of the current world. Stop and Restart wait until the copy is finished, and a copy that may be incomplete is marked `-partial.zip` and never pushes out the complete ones.
 - **Schedule.** Start together with the panel, restart after a crash (at most 3 times in 10 minutes), auto backups with rotation, daily restart with chat warnings, timed command.
 - **server.properties without Notepad.** The main options are on the Settings page, everything else is in the Advanced settings window. Only the changed lines are saved.
 - **Login password** via the EasyAuth mod (Fabric) or LoginMod (Forge and NeoForge).

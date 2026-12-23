@@ -80,6 +80,12 @@ BACKUPS
   On Paper the Nether and the End go into the copy too (the world_nether and world_the_end folders).
   "Restore" (the server must be stopped) brings the world back from a copy; before that the current
   world is saved as a separate copy. "Delete" sends a copy to the Recycle Bin.
+  If you click "Stop" or "Restart" or close the program during a backup, the server waits until the copy
+  is finished and only then stops. If the server exits during the backup anyway, the unfinished copy
+  is deleted and made again from the stopped server.
+  A name ending in -partial.zip means the copy may be incomplete: the server did not confirm that the world
+  was saved, or (auto backups) some files were busy. The last 2 partial auto copies are kept,
+  and they never push out the complete ones.
   "Auto backups" opens the schedule (see below).
 
 SCHEDULE AND AUTOMATION
@@ -141,4 +147,6 @@ USEFUL
   Admin rights: register your name with a password, then type  op YourName  in the command box
   (or right click your name in the player list).
   Stopping: use the "Stop" button (don't close the program from Task Manager).
+  If the server is still starting, it stops as soon as it is up; if it doesn't report that within a minute,
+  the stop command is sent anyway. If it still hangs, click "Stop" again - the program offers to kill it.
   When you close the program, all running servers are stopped properly (the program asks first).
